@@ -1,5 +1,7 @@
 app/Lakay.html -text
 app/Lakay.html.sha256 -text
+app/clavis.html -text
+app/clavis.json -text
 builds/** binary
 *.exe binary
 *.zip binary

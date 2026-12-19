@@ -38,10 +38,13 @@ for _pkg in ('webview', 'proxy_tools', 'bottle', 'objc', 'Foundation', 'AppKit',
 
 a = Analysis(
     [os.path.join(ROOT, 'desktop', 'emporium_app.py')],
-    pathex=[],
+    pathex=[os.path.join(ROOT, 'desktop')],
     binaries=extra_binaries,
-    datas=[(os.path.join(ROOT, 'app', 'Lakay.html'), '.')] + extra_datas,
-    hiddenimports=['webview.platforms.cocoa'] + extra_hidden,
+    # Build 28: Clavis's page beside Lakay's, with its size and SHA-256 (the program serves it only when they match)
+    datas=[(os.path.join(ROOT, 'app', 'Lakay.html'), '.'),
+           (os.path.join(ROOT, 'app', 'clavis.html'), '.'),
+           (os.path.join(ROOT, 'app', 'clavis.json'), '.')] + extra_datas,
+    hiddenimports=['webview.platforms.cocoa', 'lakay_web', 'lakay_tabs'] + extra_hidden,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

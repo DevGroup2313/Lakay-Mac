@@ -70,6 +70,28 @@ def open_in_browser(app_html):
         return False
 
 
+def open_link(url):
+    """Build 28: a page on the web in the computer's own browser (the browser's "outside"; never a file, never a script)"""
+    url = str(url or "")
+    if not (url.startswith("https://") or url.startswith("http://")):
+        return False
+    try:
+        import webbrowser
+        return bool(webbrowser.open(url))
+    except Exception:
+        return False
+
+
+def web_dir():
+    """Build 28: the browser's own folder (which profile each person's sites keep), apart from the books' storage"""
+    path = os.path.join(data_root(), "web")
+    try:
+        os.makedirs(path, exist_ok=True)
+    except Exception:
+        log_problem("web_dir: could not create %r" % path)
+    return path
+
+
 def resource_path(filename):
     base = getattr(sys, "_MEIPASS", None) or os.path.dirname(os.path.abspath(__file__))
     return os.path.join(base, filename)
@@ -660,6 +682,16 @@ def main():
     except Exception:
         pass
 
+    # Build 28: Lakay's own browser and Clavis (lakay_web.py): its route from the page is laid before any window opens; should it
+    # fail, Lakay opens as before and pages open in the computer's own browser
+    web = None
+    try:
+        import lakay_web
+        if lakay_web.install(log=log_problem, data_dir=web_dir, open_url=open_link, page_dir=os.path.dirname(app_html)):
+            web = lakay_web
+    except Exception:
+        log_problem("browser: not available", sys.exc_info())
+
     try:
         import platform
         log_note("start: python %s on %s %s | pywebview %s | page %s" % (
@@ -707,6 +739,11 @@ def main():
         window.events.closing += _closing_is_clean
     except Exception:
         log_problem("could not watch the window closing")
+    if web is not None:
+        try:
+            web.attach(window)
+        except Exception:
+            log_problem("browser: the window was not given to it", sys.exc_info())
     try:
         window.events.loaded += _page_loaded
         window.events.shown += _window_shown

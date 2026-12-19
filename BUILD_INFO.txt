@@ -1,0 +1,9 @@
+Lakay
+Build: 27
+Date: 28 November 2026
+Stage: Lakay Build 27: the sticky notes' papers as the owner asked of all the apps (28 November 2026): Clavis's four wisteria papers, Hydrangea, Orchid, Lilac grey and Wisteria, join Lakay's seven, with Clavis's names, shades and nights in English, French and Kreyòl, the swatches in two rows; Citrine keeps its day and takes Clavis's champagne taupe by night in place of the olive bronze
+Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
+Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
+SHA-256 of app/Lakay.html, the app itself: 0392d5ca3b12c8840fd72a355f806a339db55fdcaeaef90944607668a53edac4
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 4dfab5522216cc17a361906bff66a1a2fc236cef0aa331831df3dce7af35e8e0
+The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).
