@@ -1,6 +1,6 @@
 LAKAY
 TERMS OF USE
-Version 1, 21 November 2026. Made by Yannie D. Forest.
+Version 2, 23 December 2026. Made by Yannie D. Forest.
 
 ============================================================================
 
@@ -71,9 +71,10 @@ device that is lost, stolen or given up (Settings, Devices in step).
 10. SERVICES MADE BY OTHERS
 
 The card machine's processor, the transfer providers, the websites where
-flights are booked, and the private network app the store's owner chooses
-(such as WireGuard or Tailscale) each come under their own terms. Using one,
-you accept its terms.
+flights are booked, the private network app the store's owner chooses (such
+as WireGuard or Tailscale), the websites opened in the Browser, DuckDuckGo
+when words are searched there, and the sources Clavis searches each come
+under their own terms. Using one, you accept its terms.
 
 11. NO WARRANTY AND NO LIABILITY
 

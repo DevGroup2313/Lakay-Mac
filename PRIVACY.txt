@@ -1,6 +1,6 @@
 LAKAY
 PRIVACY NOTICE
-Version 1, 21 November 2026. Made by Yannie D. Forest.
+Version 2, 23 December 2026. Made by Yannie D. Forest.
 
 ============================================================================
 
@@ -55,9 +55,28 @@ on the store owner's own computers, such as two Mac minis. Lakay has no
 analytics, no usage reports and no automatic update check. The camera, when
 it scans a barcode, is read on the device only. When the web app is opened
 from the owner's website, the website's host receives the request for the
-page, under its own terms.
+page, under its own terms. The Browser goes online when a person opens a
+site or searches in it: see 6.
 
-6. BETWEEN THE STORE'S OWN DEVICES
+6. THE BROWSER AND CLAVIS
+
+The Browser goes online only when a person opens a site or searches in it.
+Each site opens in a view of its own, apart from Lakay's page, so the
+store's books never reach it; the site and the services it calls receive
+what any browser sends them, under their own terms. Words typed in the
+address go to Clavis, the family's search engine, where Lakay carries it (on
+Windows and the Mac), and otherwise to DuckDuckGo; a private tab's words go
+to DuckDuckGo. Clavis opens in a tab of its own and reaches the sources it
+searches when a person searches in it. Each person's history, favourites and
+reading list are their own, sealed in the books with the Store Key, never in
+a backup and never sent to the store's other devices. The store's owner
+chooses in Settings what may be seen of each person's browsing: nothing (the
+first setting), the sites, or every page; each person is told so on their
+own History page. The owner, or whoever the owner lets set access, can turn
+the Browser off for any person. A private tab keeps nothing, and every tab
+closes when Lakay locks.
+
+7. BETWEEN THE STORE'S OWN DEVICES
 
 A device joins the store only with a joining file and a pairing code, shown
 once on a device already in it. The joining file is a sealed backup: like
@@ -67,7 +86,7 @@ file or through the store's own relays, which cannot read them; the relays
 see only the store's and the devices' identifiers, when changes were left,
 and how large they were, and they keep the sealed changes for 30 days.
 
-7. YOUR CHOICES
+8. YOUR CHOICES
 
 Lakay's maker holds no data about you from Lakay, so it is in the store's
 hands, on its devices. The store's owner can see the books, print and save
@@ -77,12 +96,12 @@ Erase). A person who wants to know what the store records about them asks
 the store's owner. For data that another service holds, such as a card
 processor or a transfer provider, ask that service.
 
-8. CHILDREN
+9. CHILDREN
 
 Lakay is made for running a store. It is not made for children under the age
 the lawyer sets.
 
-9. CHANGES
+10. CHANGES
 
 A new version of this notice comes with a new release of Lakay, with its
 date; Lakay then asks again.
