@@ -1,9 +1,9 @@
 Lakay
-Build: 29
+Build: 30
 Date: 23 December 2026
-Stage: Lakay Build 29: Clavis 208 carried (23 December 2026): in Clavis's Travel, the key Check shows the country the fare sites see; Travel's private tabs work inside Lakay from Build 30 (until then its switch stays greyed); the tests' shop owner has an invented name.
+Stage: Lakay Build 30: Clavis's Travel opens its fare sites, airlines and trains in Lakay's private tabs on Windows and the Mac (23 December 2026): the program lends Clavis's own tab alone a bridge, on Clavis's own address; Lakay's page and its policy unchanged.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: ac09345d86bdfab97348dccce97331fdef19a14ec5cddfa52cfa33bece3ed662
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 6c5a6fa390fba51e91089b34772f76a1f4dc74457aff55066a344ae3ac702b93
+SHA-256 of app/Lakay.html, the app itself: e28fe7f6bad0ebe2a93c4c80b1ab3ae1750d7cdbfa1e292eee3913546a6c3a8a
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 9711b1f0b51a22c39f48b5f0152d0b23ea597a07d872ed57879e325aae666b90
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).

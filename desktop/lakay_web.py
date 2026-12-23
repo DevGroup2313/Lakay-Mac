@@ -15,7 +15,9 @@ same way". The page's half is src/js/32-browser.js; this is the program's:
     inside Lakay's window; a profile for each person at the till, named by a fingerprint of the store and the person, never a name.
   - Clavis, the family's search engine: its own page, carried beside Lakay.html and checked by its size and SHA-256 (clavis.json,
     written by build.py), served by this program on this computer only (127.0.0.1, one file, GET and HEAD) and opened in a tab of its
-    own. Clavis keeps its library in that tab's profile, never in Lakay's books, and the books never reach it.
+    own. Clavis keeps its library in that tab's profile, never in Lakay's books, and the books never reach it. Build 30: that tab alone
+    is lent Clavis's bridge (lakay_tabs.clavis_js), so that Clavis's Travel opens its fare sites in private tabs; op_hello tells the tabs
+    Clavis's address, and the bridge acts on that address only.
 Calls are taken one at a time, in the order the page sent them, on a thread of their own; none of them waits on the window's thread
 while that thread waits on it."""
 import hashlib
@@ -168,6 +170,7 @@ def op_hello(o=None):
         c = clavis_url()
         if c:
             out["clavis"] = c
+            _tabs().CLAVIS["url"] = c   # Build 30: Clavis's tab alone is lent its bridge (lakay_tabs.clavis_js), on this address only
     return out
 
 

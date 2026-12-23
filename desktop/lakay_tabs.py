@@ -31,6 +31,81 @@ def profile_tag():
     return ("_" + w) if w else ""
 
 
+
+# Lakay (Build 30): Clavis's tab alone is lent a bridge, as Clavis's own apps and the family's browsers lend it one, so that its Travel
+# opens the fare sites, airlines and trains in private tabs (Clavis 208). Clavis's page is given it on its own address and nowhere else
+# (CLAVIS, set by lakay_web.py once Clavis is served): CarpeNative.browse opens a page in a tab of Lakay's, browsePrivate in a private
+# tab where this computer's tabs can keep nothing (canPrivate says whether), and openUrl in the computer's own browser (Clavis's
+# Display, "Pages you open: In your browser"). Each is asked by a window the page tries to open at an address that can never be a
+# site's (https://lakay.invalid/: the internet keeps the name .invalid for this, RFC 2606); the program takes the ask from Clavis's own
+# tab alone, opens nothing at that address, and opens the page asked for itself. No new channel is opened to any page, so no site can
+# tell that Lakay is there.
+CLAVIS = {"url": ""}
+CLAVIS_MARK = "https://lakay.invalid/"
+CLAVIS_JS = r"""(function(){try{var L=location;if(window.CarpeNative||L.protocol!=="http:"||L.hostname!=="127.0.0.1"||L.port!=="__PORT__"||L.pathname!=="/clavis.html")return;
+var M="https://lakay.invalid/",P=__PRIVATE__;
+function ask(k,u){u=String(u||"");if(!/^https?:\/\//i.test(u))return false;try{window.open(M+k+"?u="+encodeURIComponent(u),"_blank");}catch(e){return false;}return true;}
+Object.defineProperty(window,"CarpeNative",{value:Object.freeze({browse:function(u){return ask("open",u);},browsePrivate:function(u){return P?ask("private",u):false;},
+canPrivate:function(){return P;},openUrl:function(u){ask("outside",u);}}),configurable:false,enumerable:false,writable:false});}catch(e){}})();"""
+
+
+def clavis_js(private):
+    """the bridge for Clavis's page (CLAVIS_JS), with Clavis's port and whether this computer's tabs can be private; "" with no Clavis"""
+    try:
+        from urllib.parse import urlsplit
+        p = urlsplit(CLAVIS.get("url") or "")
+        port = int(p.port or 0)
+        if p.scheme != "http" or p.hostname != "127.0.0.1" or p.path != "/clavis.html" or not port:
+            return ""
+    except Exception:
+        return ""
+    return CLAVIS_JS.replace("__PORT__", str(port)).replace("__PRIVATE__", "true" if private else "false")
+
+
+def is_clavis(url):
+    """whether a tab's own page is Clavis's, at the address this program serves it from"""
+    try:
+        from urllib.parse import urlsplit
+        a, b = urlsplit(str(url or "")), urlsplit(CLAVIS.get("url") or "")
+        return (bool(b.path) and not a.username and not a.password
+                and (a.scheme, a.hostname, a.port, a.path) == (b.scheme, b.hostname, b.port, b.path))
+    except Exception:
+        return False
+
+
+def clavis_asks(url):
+    """None for any address but the bridge's; else (what, page): "open", "private" or "outside", and the page on the web. An ask that is
+    not well formed gives ("", ""), so that nothing opens at all."""
+    url = str(url or "")
+    if not url.startswith(CLAVIS_MARK):
+        return None
+    try:
+        from urllib.parse import urlsplit, parse_qs
+        p = urlsplit(url)
+        what, page = p.path.strip("/"), (parse_qs(p.query).get("u") or [""])[0]
+    except Exception:
+        return ("", "")
+    if what not in ("open", "private", "outside") or not (page.startswith("https://") or page.startswith("http://")) or not tab_url_ok(page):
+        return ("", "")
+    return (what, page)
+
+
+def clavis_do(host, ask, private_page=False):
+    """what Clavis asked, done away from the window's own thread, as the page's own calls are: a tab of this window (private when Clavis
+    asks it so, or when Clavis's own tab is private), or the computer's own browser"""
+    what, page = ask
+
+    def run():
+        try:
+            if what == "outside":
+                open_url(page)
+            elif what in ("open", "private"):
+                host.open_for_clavis(page, what == "private" or bool(private_page))
+        except Exception:
+            log_problem("tabs: what Clavis asked for did not go through", sys.exc_info())
+    _threading.Thread(target=run, name="app-clavis", daemon=True).start()
+
+
 def setup(name, port, log=None, data_dir=None, open_url=None):
     """the app's name (as the tabs' pages and messages say it), its own address (never opened in a tab), its log, its data folder and
     its way of opening a link in the computer's browser"""
@@ -907,6 +982,15 @@ class TabHost:
         if tid == self.active and ("title" in state or "url" in state):
             self.title()
 
+    def open_for_clavis(self, url, private=False):
+        """Lakay (Build 30): a page Clavis asked for (clavis_do), in a tab of this window that the program opens itself and tells the
+        page of, as a page's own new window is told; private only where this computer's tabs can keep nothing (open)"""
+        tid = self.open(url, False, bool(private))
+        if tid:
+            tab_push(self.window, {"t": "new", "id": tid, "url": url, "active": True, "loading": True, "private": tid in self.private_tabs})
+            self.show(tid)
+        return tid
+
     def adopted(self, tid, url, active=True, private=False):
         """A page in a tab opened another (a link with a target, or its script): it is a tab of this window too (build 165: a private
         tab's, private too)."""
@@ -1145,6 +1229,9 @@ def _mac_classes():
             try:
                 u = action.request().URL()
                 s = str(u.absoluteString()) if u is not None else ""
+                if clavis_asks(s) is not None:
+                    self.tabs.clavis(wv, action, s)   # Lakay (Build 30): an ask of Clavis's bridge; no window opens at its address
+                    return None
                 if s and not s.startswith("about:") and not tab_url_ok(s):
                     return None
                 return self.tabs.adopt(config, s)
@@ -1701,6 +1788,9 @@ class _MacTabs:
             dark, mode = self.host.dark_now()
             for src, when in ((NOBAR_JS, start), (dark_js(mode), end)):
                 ucc.addUserScript_(WebKit.WKUserScript.alloc().initWithSource_injectionTime_forMainFrameOnly_(src, when, False))
+            cj = clavis_js((self.features() or {}).get("private"))   # Lakay (Build 30): Clavis's bridge, on Clavis's address alone
+            if cj:
+                ucc.addUserScript_(WebKit.WKUserScript.alloc().initWithSource_injectionTime_forMainFrameOnly_(cj, start, True))
         except Exception:
             _tab_note("a tab's own sheet (no scroll bar, night)", True)
 
@@ -1910,6 +2000,30 @@ class _MacTabs:
         wv = self._view(tid, config)
         self.host.adopted(tid, url, active=True, private=priv)
         return wv
+
+    def clavis(self, wv, action, s):
+        """Lakay (Build 30): an ask of Clavis's bridge, taken only from a tab whose own page is Clavis's, and from that page itself"""
+        ask, src, priv = clavis_asks(s), "", False
+        try:
+            u = wv.URL()
+            src = str(u.absoluteString()) if u is not None else ""
+            priv = not bool(wv.configuration().websiteDataStore().isPersistent())
+        except Exception:
+            src = ""
+        good = is_clavis(src)
+        try:
+            f = action.sourceFrame()
+            o = f.securityOrigin() if f is not None else None
+            if o is not None:
+                from urllib.parse import urlsplit
+                c = urlsplit(CLAVIS.get("url") or "")
+                good = good and str(o.protocol()) == "http" and str(o.host()) == "127.0.0.1" and int(o.port()) == int(c.port or 0)
+        except Exception:
+            good = False
+        if not ask or not ask[0] or not good:
+            _tab_note("a page asked for what only Clavis may ask; nothing was opened")
+            return
+        clavis_do(self.host, ask, priv)
 
     def from_page(self, url, active=False):
         tid = self.host.open(url, active=active)
@@ -2265,6 +2379,8 @@ class _WinTabs:
             core.ContainsFullScreenElementChanged += lambda c, a: self._fullscreen(tid, wv)
             core.WebMessageReceived += lambda c, a: self._message(a)
             core.AddScriptToExecuteOnDocumentCreatedAsync(TAB_KEYS_JS)
+            if clavis_js(self.private_ok):
+                core.AddScriptToExecuteOnDocumentCreatedAsync(clavis_js(self.private_ok))   # Lakay (Build 30): on Clavis's address alone
             # build 148: no scroll bar on any page (scrolling kept); safer browsing; night; the site's own logo; the zoom told
             core.AddScriptToExecuteOnDocumentCreatedAsync(NOBAR_JS)
             for name, val in (("IsReputationCheckingRequired", True), ("IsPasswordAutosaveEnabled", False), ("IsGeneralAutofillEnabled", False)):
@@ -2355,6 +2471,10 @@ class _WinTabs:
         a private tab's page, a private tab)."""
         try:
             u = str(a.Uri or "")
+            if clavis_asks(u) is not None:
+                a.Handled = True                # Lakay (Build 30): an ask of Clavis's bridge; no window opens at its address
+                self._clavis(u, opener)
+                return
             if u and not u.startswith("about:") and not tab_url_ok(u):
                 a.Handled = True
                 return
@@ -2372,6 +2492,19 @@ class _WinTabs:
             self.show(tid)
         except Exception:
             _tab_note("a page's new window could not become a tab", True)
+
+    def _clavis(self, u, opener):
+        """Lakay (Build 30): an ask of Clavis's bridge, taken only from a tab whose own page is Clavis's"""
+        ask, src = clavis_asks(u), ""
+        try:
+            v = self.host.views.get(opener)
+            src = str(v[0].CoreWebView2.Source or "") if v else ""
+        except Exception:
+            src = ""
+        if not ask or not ask[0] or not is_clavis(src):
+            _tab_note("a page asked for what only Clavis may ask; nothing was opened")
+            return
+        clavis_do(self.host, ask, opener in self.host.private_tabs)
 
     def _message(self, a):
         try:
