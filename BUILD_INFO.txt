@@ -1,9 +1,9 @@
 Lakay
-Build: 28
+Build: 29
 Date: 23 December 2026
-Stage: Lakay Build 28: its own browser, with Clavis (17 to 23 December 2026): the Browser (L'Internet, Entenet) from the side menu and the top capsule, its Home and New tab, history, favourites and reading list each person's own and sealed, private tabs; sites in a view of their own on Windows, the Mac, the iPhone, the iPad and the Fire tablet, and in a new tab in the web app; Clavis 207 carried in the programs for Windows and the Mac and opened in its own tab; the Browser as an access in Team; the terms and privacy notice, version 2
+Stage: Lakay Build 29: Clavis 208 carried (23 December 2026): in Clavis's Travel, the key Check shows the country the fare sites see; Travel's private tabs work inside Lakay from Build 30 (until then its switch stays greyed); the tests' shop owner has an invented name.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: 9e3dd39297a6a88c967a838b6bd2db25089f35d829f1eddcf3266f9c78d49238
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): bc014aac6943f75adcb55f5543f66836a1bc21d605a444638469bc89c028089a
+SHA-256 of app/Lakay.html, the app itself: ac09345d86bdfab97348dccce97331fdef19a14ec5cddfa52cfa33bece3ed662
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 6c5a6fa390fba51e91089b34772f76a1f4dc74457aff55066a344ae3ac702b93
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).

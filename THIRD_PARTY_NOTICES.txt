@@ -1300,14 +1300,14 @@ https://jrsoftware.org/
 
 4. CLAVIS, CARRIED IN THE PROGRAMS FOR WINDOWS AND THE MAC
 
-Lakay's programs for Windows and the Mac carry Clavis 207, the family's
+Lakay's programs for Windows and the Mac carry Clavis 208, the family's
 search engine, made by the same owner, as its own page (app/clavis.html),
 opened in a tab of its own. Clavis's page carries the work of others that
 Clavis's own notices name. Those notices follow whole, as Clavis publishes
 them with that build.
 
 ----------------------------------------------------------------------------
-Clavis's own notices (Clavis 207)
+Clavis's own notices (Clavis 208)
 ----------------------------------------------------------------------------
 
 CLAVIS: THIRD-PARTY NOTICES
