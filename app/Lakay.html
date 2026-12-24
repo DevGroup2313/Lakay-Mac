@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YxyA5YFuTgRq00MTNceZyvjusIFucUCEATLpy9DjPrY='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ULhECvm0RATg7jJPVvB/uBjdLI/uH09sBInz+JH+TLQ='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f4f8">
 <meta name="application-name" content="Lakay">
-<meta name="lakay-build" content="32">
-<!-- LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt. Build 32 (2026-12-24). -->
+<meta name="lakay-build" content="33">
+<!-- LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt. Build 33 (2026-12-24). -->
 <title>Lakay</title>
 <!-- Lakay's logo, inside the page (the page's own policy shows only pictures it carries): the square tile, filled edge to
      edge with the coin's periwinkle, for the shortcuts a browser makes on a home screen; the round coin, on nothing, for the
@@ -3412,7 +3412,7 @@ html.drilling .shell { outline: 3px solid rgba(var(--pri-rgb), .35); outline-off
 "use strict";
 
 var E = window.Emporium = window.Emporium || {};
-E.BUILD = { number: "32", date: "2026-12-24" };
+E.BUILD = { number: "33", date: "2026-12-24" };
 
 /* ---------- drawing: every piece of text goes in as text, never as markup ---------- */
 function $(sel, root) { return (root || document).querySelector(sel); }
@@ -18573,7 +18573,12 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
   function viewerOnly() { return false; }
   function clavisUrl(u) { if (!CLAVIS || !u) return false; try { var a = new URL(u), b = new URL(CLAVIS); return a.origin === b.origin && a.pathname === b.pathname; } catch (e) { return false; } }
   function engRoute(q) { return q ? "#/search?q=" + encodeURIComponent(String(q)) + "&m=everyday" : "#/home"; }
-  function engAddr(q) { return CLAVIS + engRoute(q); }
+  /* Build 33 (her answer, 24 December 2026, "Fix the door too"): on Windows and the Mac too, words take Clavis straight past its
+     welcome door to their search, with Clavis's own mark (cvwin), as in the web app since Build 32. Clavis's tab is a web view of its
+     own, whose first page shows the door, and the door's key Open the search engine goes to Clavis's Home, leaving the words behind.
+     With no words, Clavis opens as it opens on its own. A tab opened with no words is opened once more, with the mark, when words
+     come to it; after that, words change only Clavis's route in it. */
+  function engAddr(q) { return CLAVIS + (q ? "?cvwin=1" : "") + engRoute(q); }
   /* Build 32: in a new tab of the browser Clavis shows its welcome door, whose first key goes to Clavis's Home, so words handed to it
      would be lost behind it. Words therefore take Clavis straight past its door to their search, as whatever is handed to Clavis does
      (Clavis build 173, her words of 3 December 2026: "it should be wired in to go straight through"): the mark cvwin, which Clavis reads

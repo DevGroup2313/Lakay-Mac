@@ -1,9 +1,9 @@
 Lakay
-Build: 32
+Build: 33
 Date: 24 December 2026
-Stage: Lakay Build 32: Clavis inside the web app (24 December 2026): Lakay-Web.zip carries Clavis's own website copy in a folder beside Lakay's page, and the web app opens it in a new tab of the browser, where it keeps its own store, apart from the books; Clavis's keeper keeps it for use with no connection, and Lakay's keeper leaves it alone; terms version 4.
+Stage: Lakay Build 33: words past Clavis's welcome door on every device (24 December 2026): words handed to Clavis on Windows, the Mac, the iPhone, the iPad and the Fire tablet open their search straight away, with Clavis's own mark (cvwin), as the web app has done since Build 32; with no words, Clavis opens as it opens on its own.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: 7c256f63290f378384021d42b897e8db431dae75c8c804f0e4a12dfa45b0c728
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 70505614fa240abccebd7755c93751df0d99a08a8f0c0fe778e79cbc326ba266
+SHA-256 of app/Lakay.html, the app itself: d2fa728c065da48088f3466aaa8729a657c69a5b4b78825898a22255a8c2e23d
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 860371d67da44502fe7714299556b9a750eec7db3cbc5785dd8dd3c379f4dfc1
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).
