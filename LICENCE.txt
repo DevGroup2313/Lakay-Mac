@@ -71,9 +71,9 @@ In this notice:
       out, or one of the limited permissions in section 6.8. "The holder"
       means the person a permission names.
   (h) "The work of others" means the software, word lists, data, fonts and
-      pictures made by other people that Lakay's programs for computers and
-      its apps for the iPhone, the iPad and the Fire tablet carry, listed in
-      THIRD_PARTY_NOTICES.txt.
+      pictures made by other people that Lakay's programs for computers, its
+      apps for the iPhone, the iPad and the Fire tablet, and its web app
+      carry, listed in THIRD_PARTY_NOTICES.txt.
 
 2. HOW TO READ THIS NOTICE
 
@@ -387,8 +387,8 @@ negligence, or for fraud.
 
 13. THE WORK OF OTHERS
 
-13.1 Lakay's programs for computers and its apps for the iPhone, the iPad
-     and the Fire tablet carry the work of others, listed in
+13.1 Lakay's programs for computers, its apps for the iPhone, the iPad and
+     the Fire tablet, and its web app carry the work of others, listed in
      THIRD_PARTY_NOTICES.txt, each under its own licence. Those licences
      apply to those parts alone, and nothing in this notice takes away a
      right they give.

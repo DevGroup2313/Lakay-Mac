@@ -1,6 +1,6 @@
 LAKAY
 PRIVACY NOTICE
-Version 3, 24 December 2026. Made by Yannie D. Forest.
+Version 4, 24 December 2026. Made by Yannie D. Forest.
 
 ============================================================================
 
@@ -55,8 +55,9 @@ on the store owner's own computers, such as two Mac minis. Lakay has no
 analytics, no usage reports and no automatic update check. The camera, when
 it scans a barcode, is read on the device only. When the web app is opened
 from the owner's website, the website's host receives the request for the
-page, under its own terms. The Browser goes online when a person opens a
-site or searches in it: see 6.
+page, and for Clavis's page when Clavis is opened there, under its own
+terms. The Browser goes online when a person opens a site or searches in it:
+see 6.
 
 6. THE BROWSER AND CLAVIS
 
@@ -66,19 +67,25 @@ store's books never reach it; the site and the services it calls receive
 what any browser sends them, under their own terms. Words typed in the
 address go to Clavis, the family's search engine, where Lakay carries it (on
 Windows and the Mac; on the iPhone and the iPad from iOS 17; on a Fire
-tablet whose web view can keep each person apart), and otherwise to
-DuckDuckGo; a private tab's words go to DuckDuckGo. Clavis opens in a tab or
-a view of its own, at the same address for everyone, with a store of its own
-for each person at the till, and reaches the sources it searches when a
-person searches in it; they see one address for everyone, and never a
-person's name. Each person's history, favourites and reading list are their
-own, sealed in the books with the Store Key, never in a backup and never
-sent to the store's other devices. The store's owner chooses in Settings
-what may be seen of each person's browsing: nothing (the first setting), the
-sites, or every page; each person is told so on their own History page. The
-owner, or whoever the owner lets set access, can turn the Browser off for
-any person. A private tab or view keeps nothing, and every tab and view
-closes when Lakay locks.
+tablet whose web view can keep each person apart; in the web app), and
+otherwise to DuckDuckGo; a private tab's words go to DuckDuckGo. In Lakay's
+programs and apps, Clavis opens in a tab or a view of its own, at the same
+address for everyone, with a store of its own for each person at the till,
+and reaches the sources it searches when a person searches in it; they see
+one address for everyone, and never a person's name. In the web app, sites
+and Clavis open in new tabs of the browser: Clavis comes from the same
+website as Lakay and keeps its own store in that browser, one for everyone
+who uses it, apart from the books, which stay sealed with the Store Key; the
+sources it searches see the website's address, and never a person's name.
+Each person's history, favourites and reading list are their own, sealed in
+the books with the Store Key, never in a backup and never sent to the
+store's other devices. The store's owner chooses in Settings what may be
+seen of each person's browsing: nothing (the first setting), the sites, or
+every page; each person is told so on their own History page. The owner, or
+whoever the owner lets set access, can turn the Browser off for any person.
+A private tab or view keeps nothing, and every tab and view closes when
+Lakay locks; in the web app, sites and Clavis stay open in the browser's own
+tabs until they are closed.
 
 7. BETWEEN THE STORE'S OWN DEVICES
 

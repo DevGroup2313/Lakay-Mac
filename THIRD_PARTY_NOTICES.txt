@@ -7,11 +7,11 @@ others. Lakay's programs for Windows and the Mac carry the open-source
 software listed here, each under its own licence, whose texts follow, and so
 does its app for the Fire tablet (AndroidX WebKit). Lakay Relay, once
 packaged as a program, carries Python and PyInstaller too. The programs for
-Windows and the Mac and the apps for the iPhone, the iPad and the Fire
-tablet also carry Clavis, the family's search engine, whose page carries the
-work of others that Clavis's own notices name (part 4). Besides Clavis, the
-app for the iPhone and the iPad carries nothing made by others: it uses only
-the device's own parts.
+Windows and the Mac, the apps for the iPhone, the iPad and the Fire tablet,
+and the web app also carry Clavis, the family's search engine, whose page
+carries the work of others that Clavis's own notices name (part 4). Besides
+Clavis, the app for the iPhone and the iPad carries nothing made by others:
+it uses only the device's own parts.
 
 1. WHAT EACH PROGRAM CARRIES
 
@@ -1547,14 +1547,16 @@ Chromium's support library boundary interfaces
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-4. CLAVIS, CARRIED IN LAKAY'S PROGRAMS AND APPS
+4. CLAVIS, CARRIED IN LAKAY'S PROGRAMS, APPS AND WEB APP
 
-Lakay's programs for Windows and the Mac and its apps for the iPhone, the
-iPad and the Fire tablet carry Clavis 208, the family's search engine, made
-by the same owner, as its own page (app/clavis.html), opened in a tab of its
-own in the programs and in a view of its own in the apps. Clavis's page
-carries the work of others that Clavis's own notices name. Those notices
-follow whole, as Clavis publishes them with that build.
+Lakay's programs for Windows and the Mac, its apps for the iPhone, the iPad
+and the Fire tablet, and its web app carry Clavis 208, the family's search
+engine, made by the same owner, as its own page (app/clavis.html), opened in
+a tab of its own in the programs, in a view of its own in the apps, and in a
+new tab of the browser from the web app, whose zip holds Clavis's website
+copy in the folder clavis beside Lakay's page, with these notices beside it.
+Clavis's page carries the work of others that Clavis's own notices name.
+Those notices follow whole, as Clavis publishes them with that build.
 
 ----------------------------------------------------------------------------
 Clavis's own notices (Clavis 208)

@@ -1,7 +1,7 @@
 {
-  "build": 31,
+  "build": 32,
   "date": "2026-12-24",
-  "stage": "Lakay Build 31: Clavis inside the apps for the iPhone, the iPad and the Fire tablet (24 December 2026): it opens over Lakay in a view of its own, at one address for everyone, with a store of its own for each person at the till; every view over Lakay closes when it locks and turns with its Day and Night; terms version 3.",
+  "stage": "Lakay Build 32: Clavis inside the web app (24 December 2026): Lakay-Web.zip carries Clavis's own website copy in a folder beside Lakay's page, and the web app opens it in a new tab of the browser, where it keeps its own store, apart from the books; Clavis's keeper keeps it for use with no connection, and Lakay's keeper leaves it alone; terms version 4.",
   "relays": [],
   "search": "https://duckduckgo.com/?q=",
   "contact": ""
