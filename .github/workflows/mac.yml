@@ -61,6 +61,33 @@ jobs:
         # the versions Ingenium's and the Forge's builds use
         run: python3 -m pip install --disable-pip-version-check "pyinstaller==6.22.3" "pywebview==6.2.1"
 
+      - name: Read this Mac's last use as the app will (Build 35)
+        # While a site's or Clavis's tab is shown and Lakay is the program in front, the app looks every
+        # five seconds at how long ago this Mac's keys or pointer were last used (desktop/lakay_web.py,
+        # use_readers). Both readings are tried here, on GitHub's Mac, before the app is built: the
+        # seconds since the last use, and whether a window of this program is in front (this test has none).
+        run: |
+          python3 - <<'EOF'
+          import os, sys, time
+          sys.path.insert(0, os.path.join(os.getcwd(), "desktop"))
+          import lakay_web as L
+          r = L.use_readers()
+          if not r:
+              sys.exit("This Mac's last use could not be read.")
+          idle, front = r
+          a = idle()
+          time.sleep(0.5)
+          b = idle()
+          print("Seconds since this Mac's keys or pointer were last used: %s, then %s" % (a, b))
+          if not all(isinstance(v, float) and v >= 0 for v in (a, b)):
+              sys.exit("The answer was not a length of time.")
+          f = front()
+          print("A window of this program in front: %s" % f)
+          if f is not False:
+              sys.exit("A test with no window of its own cannot be the program in front.")
+          print("Both readings answered.")
+          EOF
+
       - name: Build Lakay.app
         run: |
           python3 -m PyInstaller --noconfirm --clean desktop/mac/emporium-mac.spec 2>&1 | tail -n 8

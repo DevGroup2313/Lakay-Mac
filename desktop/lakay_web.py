@@ -18,6 +18,9 @@ same way". The page's half is src/js/32-browser.js; this is the program's:
     own. Clavis keeps its library in that tab's profile, never in Lakay's books, and the books never reach it. Build 30: that tab alone
     is lent Clavis's bridge (lakay_tabs.clavis_js), so that Clavis's Travel opens its fare sites in private tabs; op_hello tells the tabs
     Clavis's address, and the bridge acts on that address only.
+  - Build 35: a hand on a shown tab is use of Lakay. While a tab is shown in front of the page and Lakay is the program in front, the
+    computer's own count of when its keys or pointer were last used tells the page, at most once every five seconds, so that Lakay's
+    idle lock counts reading in a tab as it counts a touch on its own page (use_look).
 Calls are taken one at a time, in the order the page sent them, on a thread of their own; none of them waits on the window's thread
 while that thread waits on it."""
 import hashlib
@@ -27,6 +30,7 @@ import queue
 import subprocess
 import sys
 import threading
+import time
 
 _S = {"window": None, "host": None, "tabs": None, "log": None, "data": None, "open": None, "page_dir": None, "q": None,
       "clavis": None, "server": None, "lock": threading.Lock(), "installed": False}
@@ -171,6 +175,7 @@ def op_hello(o=None):
         if c:
             out["clavis"] = c
             _tabs().CLAVIS["url"] = c   # Build 30: Clavis's tab alone is lent its bridge (lakay_tabs.clavis_js), on this address only
+        use_start()                     # Build 35: from now on, a hand on a shown tab is use of Lakay
     return out
 
 
@@ -268,6 +273,129 @@ def op_outside(url):
 OPS = {"hello": op_hello, "open": op_open, "close": op_close, "show": op_show, "go": op_go, "load": op_load, "layout": op_layout,
        "rest": op_rest, "theme": op_theme, "clear": op_clear, "find": op_find, "print": op_print, "zoom": op_zoom, "solid": op_solid,
        "who": op_who, "folder": op_folder, "outside": op_outside}
+
+
+# ---------------------------------------------------------------- Build 35: a hand on a shown tab is use of Lakay
+# The owner's answer (24 December 2026), "Count tabs too", to "Should the Windows and Mac programs count reading in a site's tab as use
+# too?". A site's tab, and Clavis's, lies over Lakay's page in a web view of its own, so a hand on it never reached the page, and Lakay
+# locked itself after the minutes set in Settings while a person was still reading there. Once the page has first opened its tabs
+# (op_hello), this program looks every five seconds. While a tab is shown in front of the page (not set aside under a sheet) and Lakay
+# is the program in front, it asks the computer how many seconds ago its keys, pointer or touchpad were last used (Windows:
+# GetLastInputInfo; the Mac: CGEventSourceSecondsSinceLastEventType); if they were used since its last look, it tells the page with the
+# call the iPhone, iPad and Fire apps make (Build 34), and the page counts it as a touch on itself (Emporium.web.touched, which does
+# nothing while the books are shut, so it never opens a locked store). Only that length of time is read: never which key, what was
+# typed, or where the pointer was; nothing is kept and nothing is sent. No site and no Clavis can make the call: it comes from the
+# computer's own count, read by this program, never from a page.
+USE_EVERY = 5.0
+USED_JS = "(function(){try{var w=window.Emporium&&Emporium.web;if(w&&w.touched)w.touched();}catch(e){}})()"
+_USE = {"read": None, "thread": None, "every": USE_EVERY, "noted": False}
+
+
+def use_readers():
+    """This computer's two answers, as functions: how many seconds ago its keys or pointer were last used, and whether a window of this
+    program is the one in front. None on a computer that has neither, or where they could not be reached."""
+    try:
+        if sys.platform == "win32":
+            import ctypes
+            from ctypes import wintypes as w
+
+            class LASTINPUTINFO(ctypes.Structure):
+                _fields_ = [("cbSize", w.UINT), ("dwTime", w.DWORD)]
+            u, k = ctypes.WinDLL("user32"), ctypes.WinDLL("kernel32")   # private handles: the program's other calls keep their own types
+            u.GetLastInputInfo.restype, u.GetLastInputInfo.argtypes = w.BOOL, [ctypes.POINTER(LASTINPUTINFO)]
+            k.GetTickCount.restype, k.GetTickCount.argtypes = w.DWORD, []
+            u.GetForegroundWindow.restype, u.GetForegroundWindow.argtypes = w.HWND, []
+            u.GetAncestor.restype, u.GetAncestor.argtypes = w.HWND, [w.HWND, w.UINT]
+            u.GetWindowThreadProcessId.restype, u.GetWindowThreadProcessId.argtypes = w.DWORD, [w.HWND, ctypes.POINTER(w.DWORD)]
+            me = os.getpid()
+
+            def idle():
+                li = LASTINPUTINFO(ctypes.sizeof(LASTINPUTINFO), 0)
+                if not u.GetLastInputInfo(ctypes.byref(li)):
+                    return None
+                return ((k.GetTickCount() - li.dwTime) & 0xFFFFFFFF) / 1000.0   # the count of milliseconds turns over every 49.7 days
+
+            def front():
+                fg = u.GetForegroundWindow()
+                if not fg:
+                    return False
+                top = u.GetAncestor(fg, 2) or fg   # GA_ROOT: the whole window, never a part of it drawn by a page's own process
+                pid = w.DWORD(0)
+                u.GetWindowThreadProcessId(top, ctypes.byref(pid))
+                return pid.value == me
+            return idle, front
+        if sys.platform == "darwin":
+            import ctypes
+            import objc
+            from AppKit import NSRunningApplication
+            cg = ctypes.CDLL("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")
+            since = cg.CGEventSourceSecondsSinceLastEventType
+            since.restype, since.argtypes = ctypes.c_double, [ctypes.c_int32, ctypes.c_uint32]
+
+            def idle():
+                return float(since(0, 0xFFFFFFFF))   # kCGEventSourceStateCombinedSessionState, kCGAnyInputEventType: any key, pointer or touchpad
+
+            def front():
+                with objc.autorelease_pool():
+                    me = NSRunningApplication.currentApplication()   # none for a process that is not an app: never in front
+                    return bool(me is not None and me.isActive())
+            return idle, front
+    except Exception:
+        _log("this computer's last use could not be read; a hand on a tab is not counted", True)
+    return None
+
+
+def use_start():
+    """The look, begun once, when the page first opens its tabs; never on a computer whose last use cannot be read."""
+    if _USE["thread"] is not None:
+        return True
+    if _USE["read"] is None:
+        _USE["read"] = use_readers() or False
+    if not _USE["read"]:
+        return False
+    with _S["lock"]:
+        if _USE["thread"] is None:
+            _USE["thread"] = threading.Thread(target=_use_loop, name="lakay-use", daemon=True)
+            _USE["thread"].start()
+    return True
+
+
+def _use_loop():
+    last = time.monotonic()
+    while True:
+        time.sleep(_USE["every"])
+        now = time.monotonic()
+        try:
+            use_look(now - last)
+        except Exception:
+            if not _USE["noted"]:
+                _USE["noted"] = True
+                _log("a look at this computer's last use did not go through (noted once)", True)
+        last = now
+
+
+def use_look(span):
+    """One look, span seconds after the one before; whether the page was told. Only while Lakay's window is open, a tab is shown in front
+    of its page and not set aside, Lakay is the program in front, and the computer's keys or pointer were used since that look."""
+    win, host, read = _S["window"], _S["host"], _USE["read"]
+    if win is None or host is None or not read:
+        return False
+    try:
+        if win.events.closing.is_set():
+            return False
+    except Exception:
+        pass
+    tid = getattr(host, "active", 0)
+    if not tid or tid not in getattr(host, "info", {}) or getattr(host, "lowered", False):
+        return False
+    idle, front = read
+    if not front():
+        return False
+    s = idle()
+    if s is None or not 0 <= s < span:
+        return False
+    win.run_js(USED_JS)
+    return True
 
 
 # ---------------------------------------------------------------- Clavis, on this computer only

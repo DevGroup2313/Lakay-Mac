@@ -1,7 +1,7 @@
 {
-  "build": 34,
+  "build": 35,
   "date": "2026-12-24",
-  "stage": "Lakay Build 34: touches in views hold off the idle lock (24 December 2026): on the iPhone, the iPad and the Fire tablet, a hand on a site's view or Clavis's view over Lakay counts as use, as a touch on Lakay's own page does, so Lakay no longer locks itself while a person reads there; it only puts the lock off, and never opens a locked store.",
+  "stage": "Lakay Build 35: reading in a tab holds off the idle lock (24 December 2026): in the programs for Windows and the Mac, while a site's tab or Clavis's tab is shown and Lakay is the program in front, use of the computer's keys or pointer counts as use, as a touch on Lakay's own page does, so Lakay no longer locks itself while a person reads there; the program reads only how long ago they were last used, keeps nothing, sends nothing, and never opens a locked store.",
   "relays": [],
   "search": "https://duckduckgo.com/?q=",
   "contact": ""
