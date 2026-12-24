@@ -1,6 +1,6 @@
 # Lakay for the Mac
 
-**Build 30, 23 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device.
+**Build 31, 24 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device.
 
 ## Download
 

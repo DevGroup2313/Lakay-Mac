@@ -3,8 +3,8 @@ Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 
 ============================================================================
 OWNERSHIP, LICENCE AND PERMISSIONS
-Version 3, 25 October 2026, made for Lakay on 21 November 2026. This notice
-replaces every earlier notice.
+Version 3, 25 October 2026, made for Lakay on 21 November 2026, revised on
+24 December 2026. This notice replaces every earlier notice.
 ============================================================================
 
 IN PLAIN WORDS
@@ -70,8 +70,9 @@ In this notice:
   (g) "A permission" means a permission given by the owner as section 6 sets
       out, or one of the limited permissions in section 6.8. "The holder"
       means the person a permission names.
-  (h) "The work of others" means the software made by other people that
-      Lakay's programs for computers carry, listed in
+  (h) "The work of others" means the software, word lists, data, fonts and
+      pictures made by other people that Lakay's programs for computers and
+      its apps for the iPhone, the iPad and the Fire tablet carry, listed in
       THIRD_PARTY_NOTICES.txt.
 
 2. HOW TO READ THIS NOTICE
@@ -386,7 +387,8 @@ negligence, or for fraud.
 
 13. THE WORK OF OTHERS
 
-13.1 Lakay's programs for computers carry software made by others, listed in
+13.1 Lakay's programs for computers and its apps for the iPhone, the iPad
+     and the Fire tablet carry the work of others, listed in
      THIRD_PARTY_NOTICES.txt, each under its own licence. Those licences
      apply to those parts alone, and nothing in this notice takes away a
      right they give.
