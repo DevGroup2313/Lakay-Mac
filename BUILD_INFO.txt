@@ -1,9 +1,9 @@
 Lakay
-Build: 33
+Build: 34
 Date: 24 December 2026
-Stage: Lakay Build 33: words past Clavis's welcome door on every device (24 December 2026): words handed to Clavis on Windows, the Mac, the iPhone, the iPad and the Fire tablet open their search straight away, with Clavis's own mark (cvwin), as the web app has done since Build 32; with no words, Clavis opens as it opens on its own.
+Stage: Lakay Build 34: touches in views hold off the idle lock (24 December 2026): on the iPhone, the iPad and the Fire tablet, a hand on a site's view or Clavis's view over Lakay counts as use, as a touch on Lakay's own page does, so Lakay no longer locks itself while a person reads there; it only puts the lock off, and never opens a locked store.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: d2fa728c065da48088f3466aaa8729a657c69a5b4b78825898a22255a8c2e23d
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 860371d67da44502fe7714299556b9a750eec7db3cbc5785dd8dd3c379f4dfc1
+SHA-256 of app/Lakay.html, the app itself: 8ab293e7db0e62db4d3b7edacd826375e3aa9bb154425c202fdf749fe4a5fdeb
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 32c7ff35ee3f61f989b7f95e21f15b76bd150958c5a1d170d6d64f460633bfc6
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).

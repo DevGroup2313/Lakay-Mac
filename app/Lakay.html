@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ULhECvm0RATg7jJPVvB/uBjdLI/uH09sBInz+JH+TLQ='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BMKODd8lfGg70EOniQR0I5nIJWqqRkmy3wao25AMe3U='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f4f8">
 <meta name="application-name" content="Lakay">
-<meta name="lakay-build" content="33">
-<!-- LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt. Build 33 (2026-12-24). -->
+<meta name="lakay-build" content="34">
+<!-- LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt. Build 34 (2026-12-24). -->
 <title>Lakay</title>
 <!-- Lakay's logo, inside the page (the page's own policy shows only pictures it carries): the square tile, filled edge to
      edge with the coin's periwinkle, for the shortcuts a browser makes on a home screen; the round coin, on nothing, for the
@@ -3412,7 +3412,7 @@ html.drilling .shell { outline: 3px solid rgba(var(--pri-rgb), .35); outline-off
 "use strict";
 
 var E = window.Emporium = window.Emporium || {};
-E.BUILD = { number: "33", date: "2026-12-24" };
+E.BUILD = { number: "34", date: "2026-12-24" };
 
 /* ---------- drawing: every piece of text goes in as text, never as markup ---------- */
 function $(sel, root) { return (root || document).querySelector(sel); }
@@ -18615,6 +18615,14 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     if (!p) remember({ url: u, title: hostOf(u) });
     try { return v(u, p) ? "opened" : ""; } catch (e) { return ""; }
   };
+  /* Build 34, her answer (24 December 2026), "Count touches in views", to the question "Should reading in a site's or Clavis's
+     view on the phones hold off Lakay's idle lock?". On the iPhone, the iPad and the Fire tablet the views over Lakay (a site's and
+     Clavis's) cover its page, so a hand in them never reached the page, and Lakay locked itself after the minutes set in Settings
+     while a person was still reading there. The apps now tell the page when a hand touches a view over it, at most once every five
+     seconds, and the page counts it as use, as it counts a touch on itself (ui.touch, 10-ui.js). It only puts the lock off: it opens
+     nothing, and counts nothing while the books are shut. No site can call it, for no site's view is given a way to Lakay's page;
+     on Windows, on the Mac and in the web app nothing calls it. */
+  WB.touched = function () { if (!B.isOpen || !E.settings) return false; ui.touch(); return true; };
 
   /* ---------- in view, and out of it ---------- */
   function seen() {
