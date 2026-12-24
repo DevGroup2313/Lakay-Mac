@@ -41,9 +41,11 @@ a = Analysis(
     pathex=[os.path.join(ROOT, 'desktop')],
     binaries=extra_binaries,
     # Build 28: Clavis's page beside Lakay's, with its size and SHA-256 (the program serves it only when they match)
+    # Build 39: the coin (emporium.icns) beside the program too, so that it can give the Dock and its own bundle the seal whole
     datas=[(os.path.join(ROOT, 'app', 'Lakay.html'), '.'),
            (os.path.join(ROOT, 'app', 'clavis.html'), '.'),
-           (os.path.join(ROOT, 'app', 'clavis.json'), '.')] + extra_datas,
+           (os.path.join(ROOT, 'app', 'clavis.json'), '.'),
+           (os.path.join(SPECPATH, 'emporium.icns'), '.')] + extra_datas,
     hiddenimports=['webview.platforms.cocoa', 'lakay_web', 'lakay_tabs'] + extra_hidden,
     hookspath=[],
     hooksconfig={},

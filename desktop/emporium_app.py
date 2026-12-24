@@ -287,6 +287,249 @@ def _remember_colour(css):
         pass
 
 
+# ---------------------------------------------------------------- the window's size, kept between starts (Build 39)
+# The owner's words (24 December 2026): "I also want the app's windows to remember the last size that it was set at on my devices
+# and reopen to that same size the same way it is done on Ingenium and Phaistos, please make the fix and apply that same recipe to
+# the other apps such as Carpe Diem, the Forge, Lakay, Lares and etc,. because their windows always open up small and I have to
+# constantly resize it and it is really tedious and annoying." Ingenium's recipe (ingenium_app.py, _window_file, _window_start
+# and _window_keep), carried over; besides it, the size is written whole or not at all, and once more as the window closes.
+def _window_file():
+    """window.json, in Lakay's own folder, beside the books' storage (as Ingenium keeps it beside its stored session)"""
+    try:
+        return os.path.join(data_root(), "window.json")
+    except Exception:
+        return None
+
+
+def _window_start(webview):
+    """The main window's first size: as it was last left; else most of the screen it opens on."""
+    try:
+        p = _window_file()
+        if p and os.path.isfile(p):
+            with open(p, encoding="utf-8") as fh:
+                o = json.load(fh)
+            w, h = int(o.get("w", 0)), int(o.get("h", 0))
+            if w >= MIN_WIDTH and h >= MIN_HEIGHT:
+                try:  # a size left on a larger display still fits this one
+                    sc = webview.screens[0]
+                    w, h = min(w, int(sc.width)), min(h, int(sc.height))
+                except Exception:
+                    pass
+                return w, h
+    except Exception:
+        log_problem("window: the size it was left at could not be read")
+    try:
+        sc = webview.screens[0]
+        return (min(int(sc.width), max(DEFAULT_WIDTH, int(sc.width * 0.86))),
+                min(int(sc.height), max(DEFAULT_HEIGHT, int(sc.height * 0.86))))
+    except Exception:
+        return DEFAULT_WIDTH, DEFAULT_HEIGHT
+
+
+def _window_keep(window, start=None):
+    """Keeps the window's size in window.json, a moment after it last changed.
+
+    The size is kept as it is asked for at the next start. On a Mac the size a window
+    reports may take in its title bar, which the size it is opened at does not, so the
+    difference seen as it first shows is taken off; else it would grow at every start.
+    pywebview reports and takes sizes in the same units (points on a Mac, logical pixels
+    on Windows at any display scaling), so a size kept on one start is the size of the next."""
+    st = {"t": None, "dw": 0, "dh": 0, "last": None, "lock": threading.Lock()}
+
+    def measure():
+        try:
+            if not start or not window.events.shown.wait(20):
+                return
+            time.sleep(0.6)
+            dw, dh = int(window.width) - int(start[0]), int(window.height) - int(start[1])
+            st["dw"], st["dh"] = (dw if 0 <= dw <= 80 else 0), (dh if 0 <= dh <= 80 else 0)
+        except Exception:
+            pass
+    threading.Thread(target=measure, name="window-measure", daemon=True).start()
+
+    def write(w, h):
+        p = _window_file()
+        w, h = int(w) - st["dw"], int(h) - st["dh"]
+        if not p or w < MIN_WIDTH or h < MIN_HEIGHT:   # a minimised window is never kept
+            return
+        try:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            tmp = p + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as fh:
+                json.dump({"w": w, "h": h}, fh)
+            os.replace(tmp, p)
+        except Exception:
+            log_problem("window: its size could not be kept in %r" % p)
+
+    def save():
+        try:
+            write(window.width, window.height)
+        except Exception:
+            pass
+
+    def on_resized(*a, **_k):
+        try:
+            if len(a) >= 2:
+                st["last"] = (int(a[0]), int(a[1]))
+        except Exception:
+            pass
+        with st["lock"]:
+            if st["t"]:
+                st["t"].cancel()
+            st["t"] = threading.Timer(0.8, save)
+            st["t"].daemon = True
+            st["t"].start()
+
+    def on_closing(*_a, **_k):
+        # the size the last resize reported: asking the window for its size here could wait on the thread that is closing it
+        with st["lock"]:
+            pending = st["t"] is not None and st["t"].is_alive()
+            if st["t"]:
+                st["t"].cancel()
+        if pending and st["last"]:
+            try:
+                write(*st["last"])
+            except Exception:
+                pass
+    try:
+        window.events.resized += on_resized
+    except Exception:
+        log_problem("window: this web view reports no resizing; its size is not remembered")
+    try:
+        window.events.closing += on_closing
+    except Exception:
+        pass
+
+
+# ---------------------------------------------------------------- the seal on the Mac, whole and without a grey square (Build 39)
+# The owner's words (24 December 2026): "the Lakay and Lares logos are shrunken on my 16in Macbook pro's apps list and on its
+# desktop and dock, it is smaller and encassed in a light greyish square that I hate. I want that removed and I only want the logo
+# to shown with nothing around it or shrinking". macOS 26 sets the icon an app ships with in a grey rounded square and shrinks it,
+# unless that icon is Apple's rounded square; Lakay's is the Spiral coin alone (release/icons.py: "the logo alone, with no white
+# square around it"). A custom icon, the kind Finder's Get Info sets, macOS shows as it is, whatever its shape. Ingenium's recipe
+# (ingenium_app.py: show_seal_in_dock, give_bundle_its_seal and _seal_shortcuts), carried over; Ingenium, Phaistos, Clavis, Carpe
+# Diem and the Forge show their seals this way. Nothing changes on Windows or on a Mac older than macOS 26.
+SEAL = "emporium.icns"      # the approved drawing of the mark, unchanged (the Mac spec puts it beside the program)
+
+
+def show_seal_in_dock(picture=SEAL):
+    """While the app runs, the Dock shows the picture the app gives it, so the coin is given here, at its full size."""
+    if sys.platform != "darwin":
+        return
+    try:
+        pic = resource_path(picture)
+        if not os.path.isfile(pic):
+            return
+        from AppKit import NSApplication, NSImage
+        img = NSImage.alloc().initWithContentsOfFile_(pic)
+        if img is not None:
+            NSApplication.sharedApplication().setApplicationIconImage_(img)
+    except Exception:
+        log_problem("mac: dock seal", sys.exc_info())
+
+
+def give_bundle_its_seal(picture=SEAL):
+    """On macOS 26 and later the app gives its own bundle the coin as its custom icon, once for each copy of the app (a new build
+    arrives without one), after macOS has already let it open. The Desktop, the Applications folder, the list of apps and the
+    Dock then show the coin at its full size. Nothing is tried when the app cannot write to its own folder. To undo: Get Info on
+    the app, click the small icon at the top, press Delete."""
+    if sys.platform != "darwin":
+        return
+    try:
+        if int(os.uname().release.split(".")[0]) < 25:   # Darwin 25 is macOS 26
+            return
+        bundle = os.path.abspath(sys.executable)
+        while bundle and bundle != os.path.dirname(bundle) and not bundle.endswith(".app"):
+            bundle = os.path.dirname(bundle)
+        if not bundle.endswith(".app") or not os.path.isdir(bundle):
+            return
+        pic = resource_path(picture)
+        if not os.path.isfile(pic):
+            return
+        from AppKit import NSImage, NSWorkspace
+        img = NSImage.alloc().initWithContentsOfFile_(pic)
+        if img is None:
+            return
+        if os.access(bundle, os.W_OK) and not os.path.exists(os.path.join(bundle, "Icon\r")):
+            ok = NSWorkspace.sharedWorkspace().setIcon_forFile_options_(img, bundle, 0)
+            log_note("mac: the seal was %s as this copy's own icon (%s)" % ("given" if ok else "refused", bundle))
+        _seal_shortcuts(bundle, img)
+    except Exception:
+        log_problem("mac: custom icon", sys.exc_info())
+
+
+def _seal_shortcuts(bundle, img):
+    """The shortcuts to this app on the Desktop (Finder aliases, symbolic links) and copies of it there get the coin as their own
+    icon too: a shortcut is a file of its own, which macOS 26 draws with the app's shipped icon in its grey square, while a custom
+    icon on the shortcut itself is left as it is. Each one is given the seal once (seal_shortcuts.json, in Lakay's own folder,
+    remembers which)."""
+    from AppKit import NSWorkspace
+    from Foundation import NSURL, NSBundle
+    ws = NSWorkspace.sharedWorkspace()
+    real = os.path.realpath(bundle)
+    try:
+        mine = NSBundle.bundleWithPath_(bundle).bundleIdentifier()
+    except Exception:
+        mine = None
+    rec_path = None
+    try:
+        rec_path = os.path.join(data_root(), "seal_shortcuts.json")
+    except Exception:
+        rec_path = None
+    rec = {}
+    try:
+        if rec_path and os.path.isfile(rec_path):
+            with open(rec_path, encoding="utf-8") as fh:
+                rec = json.load(fh) or {}
+    except Exception:
+        rec = {}
+    desk = os.path.expanduser("~/Desktop")
+    if not os.path.isdir(desk):
+        return
+    changed = False
+    for name in sorted(os.listdir(desk)):
+        p = os.path.join(desk, name)
+        try:
+            ours = False
+            if os.path.islink(p):
+                ours = os.path.realpath(p) == real
+            elif name.endswith(".app") and os.path.isdir(p):
+                ours = os.path.realpath(p) == real
+                if not ours and mine:
+                    b = NSBundle.bundleWithPath_(p)
+                    ours = bool(b is not None and b.bundleIdentifier() == mine)
+                if ours and os.path.exists(os.path.join(p, "Icon\r")):
+                    continue
+            elif os.path.isfile(p):
+                url = NSURL.fileURLWithPath_(p)
+                res = NSURL.URLByResolvingAliasFileAtURL_options_error_(url, 1 << 8, None)
+                to = res[0] if isinstance(res, tuple) else res
+                if to is not None and to.path() and os.path.realpath(str(to.path())) != os.path.realpath(p):
+                    ours = os.path.realpath(str(to.path())) == real
+            if not ours:
+                continue
+            st = os.lstat(p)
+            if rec.get(p) == [st.st_ino, int(st.st_mtime)]:
+                continue
+            if ws.setIcon_forFile_options_(img, p, 0):
+                st = os.lstat(p)
+                rec[p] = [st.st_ino, int(st.st_mtime)]
+                changed = True
+                try:
+                    ws.noteFileSystemChanged_(p)
+                except Exception:
+                    pass
+                log_note("mac: the seal was given to the shortcut " + p)
+        except Exception:
+            log_problem("mac: shortcut icon " + p, sys.exc_info())
+    if changed and rec_path:
+        try:
+            with open(rec_path, "w", encoding="utf-8") as fh:
+                json.dump(rec, fh)
+        except Exception:
+            pass
+
+
 def _watch_start(window):
     """Write down how long the page took to be ready (its door or its rooms
     drawn). Runs on its own thread and only ever asks the page that question."""
@@ -722,9 +965,15 @@ def main():
 
     from pathlib import Path
     app_url = Path(app_html).as_uri()
+    start_w, start_h = _window_start(webview)   # Build 39: the size it was left at, else most of the screen
+    try:
+        log_note("window: opens at %dx%d (%s)" % (start_w, start_h, "the size it was left at" if os.path.isfile(_window_file() or "")
+                                                    else "no size kept yet: most of the screen"))
+    except Exception:
+        pass
     try:
         window = webview.create_window(
-            WINDOW_TITLE, url=app_url, width=DEFAULT_WIDTH, height=DEFAULT_HEIGHT,
+            WINDOW_TITLE, url=app_url, width=start_w, height=start_h,
             min_size=(MIN_WIDTH, MIN_HEIGHT), background_color=_remembered_colour(),
             confirm_close=False, text_select=True)
     except BaseException:
@@ -739,6 +988,7 @@ def main():
         window.events.closing += _closing_is_clean
     except Exception:
         log_problem("could not watch the window closing")
+    _window_keep(window, (start_w, start_h))
     if web is not None:
         try:
             web.attach(window)
@@ -772,6 +1022,8 @@ def main():
     kw = {"debug": False, "private_mode": False, "storage_path": store}
     if sys.platform.startswith("win"):
         kw["gui"] = "edgechromium"
+    show_seal_in_dock()      # Build 39: on a Mac, the coin whole in the Dock, and as this copy's own icon on macOS 26
+    give_bundle_its_seal()
     try:
         log_note("start attempt: gui=%r storage=%s" % (kw.get("gui"), store))
         webview.start(**kw)

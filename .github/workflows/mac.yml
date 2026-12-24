@@ -135,6 +135,16 @@ jobs:
 
       - name: Zip the app
         run: |
+          # Build 39: on macOS 26 and later the app gives its own bundle the coin as a custom icon the first time it opens (a file
+          # "Icon\r" at the bundle's root and a Finder flag). These computers run macOS 15, where it does not; should a later one
+          # run macOS 26, the icon the test opening gave this copy is taken out again here, so the zip's seal stays whole, and the
+          # seal is checked before the zip is made. On a person's own Mac the app gives its own copy the icon when it first opens.
+          if [ -e "dist/Lakay.app/Icon"$'\r' ]; then
+            echo "The test opening gave this copy a custom icon; it is taken out before zipping."
+            rm -f "dist/Lakay.app/Icon"$'\r'
+            xattr -d com.apple.FinderInfo dist/Lakay.app 2>/dev/null || true
+          fi
+          codesign --verify --deep --strict dist/Lakay.app
           ditto -c -k --sequesterRsrc --keepParent dist/Lakay.app "$RUNNER_TEMP/$ZIP"
           ls -la "$RUNNER_TEMP/$ZIP"
 

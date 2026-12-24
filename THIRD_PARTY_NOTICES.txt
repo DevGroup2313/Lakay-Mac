@@ -1584,7 +1584,7 @@ Chromium's support library boundary interfaces
 4. CLAVIS, CARRIED IN LAKAY'S PROGRAMS, APPS AND WEB APP
 
 Lakay's programs for Windows and the Mac, its apps for the iPhone, the iPad
-and the Fire tablet, and its web app carry Clavis 208, the family's search
+and the Fire tablet, and its web app carry Clavis 209, the family's search
 engine, made by the same owner, as its own page (app/clavis.html), opened in
 a tab of its own in the programs, in a view of its own in the apps, and in a
 new tab of the browser from the web app, whose zip holds Clavis's website
@@ -1593,7 +1593,7 @@ Clavis's page carries the work of others that Clavis's own notices name.
 Those notices follow whole, as Clavis publishes them with that build.
 
 ----------------------------------------------------------------------------
-Clavis's own notices (Clavis 208)
+Clavis's own notices (Clavis 209)
 ----------------------------------------------------------------------------
 
 CLAVIS: THIRD-PARTY NOTICES
