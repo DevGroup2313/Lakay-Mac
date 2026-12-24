@@ -1,7 +1,7 @@
 {
-  "build": 35,
+  "build": 36,
   "date": "2026-12-24",
-  "stage": "Lakay Build 35: reading in a tab holds off the idle lock (24 December 2026): in the programs for Windows and the Mac, while a site's tab or Clavis's tab is shown and Lakay is the program in front, use of the computer's keys or pointer counts as use, as a touch on Lakay's own page does, so Lakay no longer locks itself while a person reads there; the program reads only how long ago they were last used, keeps nothing, sends nothing, and never opens a locked store.",
+  "stage": "Lakay Build 36: the notes and the right press in parity with Ingenium and Clavis (24 December 2026): the four plain papers (White, Light grey, Dark grey, Black), each with its own night paper; the line being written stays in view, and a note never grows past the foot of the window; a typeface and size for each note (Aa, and on its right press); the list's filters, its count, each note's day, and a row that brings its note to you; the menu's rows lie flat and rise under the pointer; a paper chosen changes the note in place; a carried note lifts; the Mac's keys named on the Mac; a new language redraws the notes at once; Copy for the words chosen before a right press, and a small Copied.",
   "relays": [],
   "search": "https://duckduckgo.com/?q=",
   "contact": ""

@@ -1,9 +1,9 @@
 Lakay
-Build: 35
+Build: 36
 Date: 24 December 2026
-Stage: Lakay Build 35: reading in a tab holds off the idle lock (24 December 2026): in the programs for Windows and the Mac, while a site's tab or Clavis's tab is shown and Lakay is the program in front, use of the computer's keys or pointer counts as use, as a touch on Lakay's own page does, so Lakay no longer locks itself while a person reads there; the program reads only how long ago they were last used, keeps nothing, sends nothing, and never opens a locked store.
+Stage: Lakay Build 36: the notes and the right press in parity with Ingenium and Clavis (24 December 2026): the four plain papers (White, Light grey, Dark grey, Black), each with its own night paper; the line being written stays in view, and a note never grows past the foot of the window; a typeface and size for each note (Aa, and on its right press); the list's filters, its count, each note's day, and a row that brings its note to you; the menu's rows lie flat and rise under the pointer; a paper chosen changes the note in place; a carried note lifts; the Mac's keys named on the Mac; a new language redraws the notes at once; Copy for the words chosen before a right press, and a small Copied.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: ecd81b5b0e46c64ab2611d1403b72a134bc894b6b3a600bc225d7ade66ee6f0a
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): ef879ebcab955541f1e87498d66be767b7a517723905a45088eb81480bea2169
+SHA-256 of app/Lakay.html, the app itself: bf20a2c22564b148f8e7ac07a0cc1c1e85a38797dd521041625e324111f5b75f
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 9f84bc53d0c2bc7f86449d51676e90e074541275086b4f8139a35cefcc421d93
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).
