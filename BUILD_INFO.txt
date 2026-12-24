@@ -1,9 +1,9 @@
 Lakay
-Build: 37
+Build: 38
 Date: 24 December 2026
-Stage: Lakay Build 37: the side menus, the language list, the Mac's sites and What's new, in parity with Ingenium and Clavis (24 December 2026): the side menu's groups fold away under their names, with periwinkle dots for the rooms folded, and going to a room opens its group; the flag in the top bar, on the welcome door and on Before you begin shows the language in use and opens the list of Lakay's languages; on Windows 10 the side keys show Microsoft's Fluent Emoji drawings, as on Windows 11; on the Mac a site open in the Browser goes on running under Lakay's panels; inside Lakay, Clavis shows none of its own side keys, so only Lakay's stand at the side (the owner's rule of 24 December 2026), on Windows, the Mac, the iPhone, the iPad and the Fire tablet; What's new, in About and in the Guidebook, in English, French and Kreyòl.
+Stage: Lakay Build 38 (24 December 2026): at the owner's correction, "I want them fully present inside of the Clavis app and all of its pages and browsers as long as there is no conflict. The hosting app's main side emoji buttons should always take precedence": on the iPhone, the iPad and the Fire tablet, where Clavis's view covers the whole of Lakay, Clavis shows its own side keys again (Build 37 had hidden them there too, leaving no side keys at all); on Windows and the Mac, where Lakay's own side keys stand over Clavis's tab, only Lakay's are shown, as before. And at her answer "Use gem names": the four plain papers White, Light grey, Dark grey and Black are now Snow Quartz, Grey Agate, Hematite and Onyx, in English, French and Kreyòl, as Lakay's other papers are named; their colours by Day and by Night are unchanged, and every note keeps its paper.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: 6bc317620ca314dc224d5dea8e7ea7311524b38e93d448fc24d49854f4b1ff2c
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 301bd2b832cbc364d700fcefbccde2a75901d6d8ce8b259a4e82cadcc0318486
+SHA-256 of app/Lakay.html, the app itself: cec16c2eec56136ca6820eaa20cff8d5f36ad5d65101aa9ab0174d0ab7bf12ef
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): cb7bcd1b00d271287d8baa48268dbdc8432ab977023cf3461a1b71ba5cfd4250
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).

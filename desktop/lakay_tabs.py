@@ -45,6 +45,10 @@ def profile_tag():
 # that only the hosting app's side buttons should be there"): the same script puts Clavis's own column of side keys (#fabs) and its
 # float key (#fab-float) out of view, as Ingenium and Phaistos have put them aside in their browsers since Ingenium 8.24 (modules/r430.js).
 # It is a rule of style alone, set as the page's first element is made, before any of Clavis's own scripts can draw a key.
+# Build 38, at her word of the same day ("I want them fully present inside of the Clavis app and all of its pages and browsers as long
+# as there is no conflict. The hosting app's main side emoji buttons should always take precedence"): the rule stays here alone, since
+# Lakay's own side keys always stand over Clavis's tab on Windows and the Mac. On the iPhone, the iPad and the Fire tablet, where
+# Clavis's view covers the whole of Lakay, Clavis keeps its own keys; Clavis's own apps and Lakay's web app never had the rule.
 CLAVIS = {"url": ""}
 CLAVIS_MARK = "https://lakay.invalid/"
 CLAVIS_JS = r"""(function(){try{var L=location;if(window.CarpeNative||L.protocol!=="http:"||L.hostname!=="127.0.0.1"||L.port!=="__PORT__"||L.pathname!=="/clavis.html")return;

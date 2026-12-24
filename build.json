@@ -1,7 +1,7 @@
 {
-  "build": 37,
+  "build": 38,
   "date": "2026-12-24",
-  "stage": "Lakay Build 37: the side menus, the language list, the Mac's sites and What's new, in parity with Ingenium and Clavis (24 December 2026): the side menu's groups fold away under their names, with periwinkle dots for the rooms folded, and going to a room opens its group; the flag in the top bar, on the welcome door and on Before you begin shows the language in use and opens the list of Lakay's languages; on Windows 10 the side keys show Microsoft's Fluent Emoji drawings, as on Windows 11; on the Mac a site open in the Browser goes on running under Lakay's panels; inside Lakay, Clavis shows none of its own side keys, so only Lakay's stand at the side (the owner's rule of 24 December 2026), on Windows, the Mac, the iPhone, the iPad and the Fire tablet; What's new, in About and in the Guidebook, in English, French and Kreyòl.",
+  "stage": "Lakay Build 38 (24 December 2026): at the owner's correction, \"I want them fully present inside of the Clavis app and all of its pages and browsers as long as there is no conflict. The hosting app's main side emoji buttons should always take precedence\": on the iPhone, the iPad and the Fire tablet, where Clavis's view covers the whole of Lakay, Clavis shows its own side keys again (Build 37 had hidden them there too, leaving no side keys at all); on Windows and the Mac, where Lakay's own side keys stand over Clavis's tab, only Lakay's are shown, as before. And at her answer \"Use gem names\": the four plain papers White, Light grey, Dark grey and Black are now Snow Quartz, Grey Agate, Hematite and Onyx, in English, French and Kreyòl, as Lakay's other papers are named; their colours by Day and by Night are unchanged, and every note keeps its paper.",
   "relays": [],
   "search": "https://duckduckgo.com/?q=",
   "contact": ""
