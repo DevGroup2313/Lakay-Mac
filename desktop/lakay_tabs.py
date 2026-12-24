@@ -40,13 +40,21 @@ def profile_tag():
 # site's (https://lakay.invalid/: the internet keeps the name .invalid for this, RFC 2606); the program takes the ask from Clavis's own
 # tab alone, opens nothing at that address, and opens the page asked for itself. No new channel is opened to any page, so no site can
 # tell that Lakay is there.
+# Lakay (Build 37): inside Lakay only Lakay's side keys stand at the side, as the owner asked on 24 December 2026 ("I want the side
+# buttons for Clavis to be hidden from view when it is opened inside of my apps that have their own side buttons. The rule should be
+# that only the hosting app's side buttons should be there"): the same script puts Clavis's own column of side keys (#fabs) and its
+# float key (#fab-float) out of view, as Ingenium and Phaistos have put them aside in their browsers since Ingenium 8.24 (modules/r430.js).
+# It is a rule of style alone, set as the page's first element is made, before any of Clavis's own scripts can draw a key.
 CLAVIS = {"url": ""}
 CLAVIS_MARK = "https://lakay.invalid/"
 CLAVIS_JS = r"""(function(){try{var L=location;if(window.CarpeNative||L.protocol!=="http:"||L.hostname!=="127.0.0.1"||L.port!=="__PORT__"||L.pathname!=="/clavis.html")return;
 var M="https://lakay.invalid/",P=__PRIVATE__;
 function ask(k,u){u=String(u||"");if(!/^https?:\/\//i.test(u))return false;try{window.open(M+k+"?u="+encodeURIComponent(u),"_blank");}catch(e){return false;}return true;}
 Object.defineProperty(window,"CarpeNative",{value:Object.freeze({browse:function(u){return ask("open",u);},browsePrivate:function(u){return P?ask("private",u):false;},
-canPrivate:function(){return P;},openUrl:function(u){ask("outside",u);}}),configurable:false,enumerable:false,writable:false});}catch(e){}})();"""
+canPrivate:function(){return P;},openUrl:function(u){ask("outside",u);}}),configurable:false,enumerable:false,writable:false});
+var D=document;function side(){try{if(D.getElementById("lakay-side"))return;var s=D.createElement("style");s.id="lakay-side";s.textContent="#fabs,#fab-float{display:none!important}";(D.head||D.documentElement).appendChild(s);}catch(e){}}
+if(D.documentElement)side();else{try{var mo=new MutationObserver(function(){if(D.documentElement){mo.disconnect();side();}});mo.observe(D,{childList:true});}catch(e){}}
+D.addEventListener("DOMContentLoaded",side);}catch(e){}})();"""
 
 
 def clavis_js(private):

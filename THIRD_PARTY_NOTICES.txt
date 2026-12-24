@@ -2,18 +2,26 @@ LAKAY: THIRD-PARTY NOTICES
 ==========================
 
 Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page
-(the app, and the web app) carries no software, fonts or pictures made by
-others. Lakay's programs for Windows and the Mac carry the open-source
-software listed here, each under its own licence, whose texts follow, and so
-does its app for the Fire tablet (AndroidX WebKit). Lakay Relay, once
-packaged as a program, carries Python and PyInstaller too. The programs for
-Windows and the Mac, the apps for the iPhone, the iPad and the Fire tablet,
-and the web app also carry Clavis, the family's search engine, whose page
-carries the work of others that Clavis's own notices name (part 4). Besides
-Clavis, the app for the iPhone and the iPad carries nothing made by others:
-it uses only the device's own parts.
+(the app, and the web app) carries no software or fonts made by others, and
+only five pictures: Microsoft's flat Fluent Emoji drawings, under the MIT
+License, which its side keys show on Windows 10 and older (Build 37).
+Lakay's programs for Windows and the Mac carry the open-source software
+listed here, each under its own licence, whose texts follow, and so does its
+app for the Fire tablet (AndroidX WebKit). Lakay Relay, once packaged as a
+program, carries Python and PyInstaller too. The programs for Windows and
+the Mac, the apps for the iPhone, the iPad and the Fire tablet, and the web
+app also carry Clavis, the family's search engine, whose page carries the
+work of others that Clavis's own notices name (part 4). Besides Clavis and
+those five pictures, the app for the iPhone and the iPad carries nothing
+made by others: it uses only the device's own parts.
 
 1. WHAT EACH PROGRAM CARRIES
+
+Lakay's page itself, in every program and app and in the web app:
+- Fluent Emoji, by Microsoft, five of its flat drawings (the spiral notepad,
+  the shopping cart, the magnifying glass tilted right, the sun and the
+  crescent moon), which the side keys show on Windows 10 and older only. MIT
+  License.
 
 The Windows program and its installer:
 - Python 3.12, the language the programs run on, from python.org. Python
@@ -88,6 +96,32 @@ which reach the Runtime). The emoji are the device's own.
 Each text is given as its package gives it. Nothing here gives any right in
 Lakay itself. Everything in Lakay that is not listed here is the work of
 Yannie D. Forest (LICENCE.txt, section 13).
+
+----------------------------------------------------------------------------
+Fluent Emoji, by Microsoft
+----------------------------------------------------------------------------
+
+    MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
 
 ----------------------------------------------------------------------------
 Python 3.12 (also typing_extensions)
