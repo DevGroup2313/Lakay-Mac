@@ -1,6 +1,6 @@
 LAKAY
 PRIVACY NOTICE
-Version 2, 23 December 2026. Made by Yannie D. Forest.
+Version 3, 24 December 2026. Made by Yannie D. Forest.
 
 ============================================================================
 
@@ -65,15 +65,19 @@ Each site opens in a view of its own, apart from Lakay's page, so the
 store's books never reach it; the site and the services it calls receive
 what any browser sends them, under their own terms. Words typed in the
 address go to Clavis, the family's search engine, where Lakay carries it (on
-Windows and the Mac), and otherwise to DuckDuckGo; a private tab's words go
-to DuckDuckGo. Clavis opens in a tab of its own and reaches the sources it
-searches when a person searches in it. Each person's history, favourites and
-reading list are their own, sealed in the books with the Store Key, never in
-a backup and never sent to the store's other devices. The store's owner
-chooses in Settings what may be seen of each person's browsing: nothing (the
-first setting), the sites, or every page; each person is told so on their
-own History page. The owner, or whoever the owner lets set access, can turn
-the Browser off for any person. A private tab keeps nothing, and every tab
+Windows and the Mac; on the iPhone and the iPad from iOS 17; on a Fire
+tablet whose web view can keep each person apart), and otherwise to
+DuckDuckGo; a private tab's words go to DuckDuckGo. Clavis opens in a tab or
+a view of its own, at the same address for everyone, with a store of its own
+for each person at the till, and reaches the sources it searches when a
+person searches in it; they see one address for everyone, and never a
+person's name. Each person's history, favourites and reading list are their
+own, sealed in the books with the Store Key, never in a backup and never
+sent to the store's other devices. The store's owner chooses in Settings
+what may be seen of each person's browsing: nothing (the first setting), the
+sites, or every page; each person is told so on their own History page. The
+owner, or whoever the owner lets set access, can turn the Browser off for
+any person. A private tab or view keeps nothing, and every tab and view
 closes when Lakay locks.
 
 7. BETWEEN THE STORE'S OWN DEVICES
