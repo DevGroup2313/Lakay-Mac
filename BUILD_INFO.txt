@@ -1,9 +1,9 @@
 Lakay
-Build: 41
+Build: 42
 Date: 25 December 2026
-Stage: Lakay Build 41 (25 December 2026): at the owner's answer of the same day, "All of D2 to D7", to the parity list's whole features, D2, the last of them to be made: eight languages. Spanish, Portuguese (Brazil), Italian, Dutch and German beside English, French and Kreyòl, as Ingenium speaks them: every page, the Guidebook, the terms, What's new, and the keys of the iPhone, iPad and Fire apps; chosen with the flag in the top bar, at the door, in Settings and in Before you begin, and the first time in the device's own language when Lakay has it; dates, months and the voice that reads aloud in each language. The five new languages are drafts: no native speaker has read them yet. D3, D4 and D5 are not made, at the owner's words of the same day.
+Stage: Lakay Build 42 (25 December 2026): at the owner's report of the same day, "The practice store line is not translated in the different languages, please fix it.": the practice store's first words follow the language. Its name (the line under the logo), its sample owner's name, its tax, two sample bookings' sites and one's reason, and its two sample onboarding tasks were written into its books in the language Lakay spoke on the day it was made, and stayed in it; while they still read as first written, they are now shown in the language chosen, at once. A name the owner changed stays as written; nothing is written into the books for it; a real store is never touched. The practice store's line goes on to a second, balanced line rather than be cut; a real store's keeps its single line. What's new has the card in the eight languages.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: 6b08778576126d90df070b2b27dc76e3b98dda8f92838d7e414fd0a86be723b5
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): e750bbc1fae581f3e943eea83dd2c39ec01e5efcfc8566aa3cd0b85e9ef0cddf
+SHA-256 of app/Lakay.html, the app itself: e584e1af556e61698a709e6880da99304b9db5ccc9b2045021c9f8bda74f4de8
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 2f8cdfd1c74edd8a73d35e8780e95b00086559928d09742d642093359c6f54b6
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).
