@@ -1,9 +1,9 @@
 Lakay
-Build: 39
-Date: 24 December 2026
-Stage: Lakay Build 39 (24 December 2026): at the owner's words of the same day, "I also want the app's windows to remember the last size that it was set at on my devices and reopen to that same size the same way it is done on Ingenium and Phaistos": on Windows and the Mac the window opens at the size it was left at, and the first time over most of the screen (Ingenium's recipe). And "the Lakay and Lares logos are shrunken on my 16in Macbook pro's apps list and on its desktop and dock, it is smaller and encassed in a light greyish square that I hate": on a Mac with macOS 26 Lakay gives its own copy, its Desktop shortcuts and the Dock the Spiral coin whole, as a custom icon, which macOS shows as it is (Ingenium's recipe). Clavis 209 is carried.
+Build: 40
+Date: 25 December 2026
+Stage: Lakay Build 40 (25 December 2026): at the owner's answer of the same day, "All of D2 to D7", to the parity list's whole features, D7 and D6. D7, a tip on every key, as Clavis's tips (Clavis Build 112, tips.js), at the owner's words for Clavis of 26 November 2026, "the pointer tips that say the names of the buttons and the functions for the entire app": every key with words, in every room, panel, dialog and on the door, shows its name and what it does after 450 ms under the pointer or when reached with the keyboard, in English, French and Kreyòl, never by touch; a key with no words keeps its name tip (Build 24). D6, the reminders' snooze and desktop alerts, as Clavis's bell: Snooze 3 days and Snooze 1 week; desktop alerts, off at first, where the device can give them (a notice on Windows, the number on the Dock icon on the Mac, the browser's notice in the web app), saying only how many reminders wait.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: 260910b5e8508a428c453eabf015d1a786c1fffe36672aa39bcfca17f6384e3c
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 1266a40d8f09969d28bd14bb65c53f994f6b7f90cb243e901f9d921a9e163c7e
+SHA-256 of app/Lakay.html, the app itself: 061bbad0b0e4f5cb9c23370f3078d17847d56b10e985f89c8dc2cb944f9e4f77
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): b9ceca5fa9cf7c1249587fb6032de2468d639e6065c74647de166c1dca80407c
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).

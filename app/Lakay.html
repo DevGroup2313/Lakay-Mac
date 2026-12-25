@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BZGoyAN11up0eC4TXA3A5Hqf3H81dkTztZ01XEXLSCs='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SJ1wgzMIPT3pf6QrkiPDoqm1cIM7+XHrlXQFwuxt2l0='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f4f8">
 <meta name="application-name" content="Lakay">
-<meta name="lakay-build" content="39">
-<!-- LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt. Build 39 (2026-12-24). -->
+<meta name="lakay-build" content="40">
+<!-- LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt. Build 40 (2026-12-25). -->
 <title>Lakay</title>
 <!-- Lakay's logo, inside the page (the page's own policy shows only pictures it carries): the square tile, filled edge to
      edge with the coin's periwinkle, for the shortcuts a browser makes on a home screen; the round coin, on nothing, for the
@@ -1383,6 +1383,18 @@ html.lk-emoji-pics .rail-btn > span > img.lk-emo { display: block; width: 1em; h
 .rail-btn > span > .calc-glyph { display: block; width: 1em; height: 1em; filter: drop-shadow(0 1px 1px rgba(34, 28, 60, .18)); }
 .calc-title { display: inline-flex; align-items: center; gap: 6px; }
 .calc-title .calc-glyph { flex: none; }
+/* Build 40 (parity item D6, Clavis's bell): the snooze keys under a reminder that waits, and the desktop alerts at the foot of the
+   reminders; the keys are Lakay's own small keys, so they turn with the night as every key does */
+.rp-snooze { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.rp-snooze .rp-snz { min-height: 24px; padding: 2px 9px; font-size: .72rem; }
+.desk-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 10px 12px; border-radius: 11px;
+  background: rgba(var(--pri-rgb), .05); border: 1px solid var(--line); }
+.desk-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.desk-text b { font-size: .86rem; color: var(--ink); }
+.desk-text p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.desk-text .desk-how { color: var(--ink-2); }
+.desk-text .desk-no { color: var(--danger); }
+.desk-row .seg { flex: none; margin-top: 1px; }
 
 /* LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
    Earnings (Build 21): the tabs, the figures, the store's earnings for a period, each provider's account as a white
@@ -3836,7 +3848,7 @@ html.drilling .shell { outline: 3px solid rgba(var(--pri-rgb), .35); outline-off
 "use strict";
 
 var E = window.Emporium = window.Emporium || {};
-E.BUILD = { number: "39", date: "2026-12-24" };
+E.BUILD = { number: "40", date: "2026-12-25" };
 
 /* ---------- drawing: every piece of text goes in as text, never as markup ---------- */
 function $(sel, root) { return (root || document).querySelector(sel); }
@@ -4234,6 +4246,166 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     ["low.none", "Nothing is low. Well stocked.", "Rien n'est bas. Bien approvisionné.", "Anyen pa ba. Stòk la bon."], ["low.receive", "Receive", "Recevoir", "Resevwa"],
     ["low.receiveTip", "Receive a delivery of this item", "Recevoir une livraison de cet article", "Resevwa yon livrezon atik sa a"], ["low.all", "All of Inventory", "Tout l'inventaire", "Tout envantè a"],
     ["rem.what", "What to remember", "Ce qu'il faut retenir", "Sa pou sonje"], ["rem.add", "Add", "Ajouter", "Ajoute"], ["rem.none", "No reminders yet.", "Aucun rappel pour l'instant.", "Poko gen rapèl."], ["rem.done", "Done", "Fait", "Fini"],
+    /* Build 40, at the owner's answer "All of D2 to D7" (25 December 2026): the reminders' snooze and the desktop alerts, as Clavis's bell has them */
+    ["rem.snooze3", "Snooze 3 days", "Reporter de 3 jours", "Ranvwaye 3 jou"], ["rem.snooze7", "Snooze 1 week", "Reporter d'une semaine", "Ranvwaye 1 semèn"],
+    ["rem.snoozed", "Reminder moved: {t}.", "Rappel reporté : {t}.", "Rapèl la ranvwaye: {t}."],
+    ["desk.h", "Desktop alerts", "Alertes du bureau", "Alèt sou òdinatè a"],
+    ["desk.b", "When a reminder comes due, the computer tells you even with Lakay behind other windows, and once as you sign in if reminders wait. It says how many, never what a reminder says.",
+      "Quand un rappel arrive à échéance, l'ordinateur vous prévient même si Lakay est derrière d'autres fenêtres, et une fois à l'ouverture si des rappels attendent. Il dit combien, jamais ce que dit un rappel.",
+      "Lè yon rapèl rive, òdinatè a avèti w menm si Lakay dèyè lòt fenèt, epi yon fwa lè w antre si gen rapèl k ap tann. Li di konbyen, li pa janm di sa yon rapèl di."],
+    ["desk.mac", "On this Mac: the number shows on Lakay's icon in the Dock, and the icon hops once when a reminder comes due.",
+      "Sur ce Mac : le nombre s'affiche sur l'icône de Lakay dans le Dock, et l'icône sautille une fois quand un rappel arrive à échéance.",
+      "Sou Mac sa a: kantite a parèt sou ikòn Lakay nan Dock la, epi ikòn nan sote yon fwa lè yon rapèl rive."],
+    ["desk.win", "On this computer: a notice from Lakay at the corner of the screen, and Lakay's key on the taskbar lights up until you bring Lakay in front.",
+      "Sur cet ordinateur : un avis de Lakay dans le coin de l'écran, et la touche de Lakay dans la barre des tâches s'allume jusqu'à ce que vous rameniez Lakay devant.",
+      "Sou òdinatè sa a: yon avi Lakay nan kwen ekran an, epi bouton Lakay sou ba travay la limen jiskaske w mete Lakay devan."],
+    ["desk.web", "Your browser shows the notice. It asks you once whether Lakay may.", "Votre navigateur affiche l'avis. Il vous demande une fois si Lakay le peut.", "Navigatè w la montre avi a. Li mande w yon fwa si Lakay gen dwa."],
+    ["desk.refused", "Your browser said no. You can allow Lakay's notices in the browser's settings, then turn this on again.",
+      "Votre navigateur a refusé. Vous pouvez autoriser les avis de Lakay dans ses réglages, puis activer ceci de nouveau.",
+      "Navigatè a di non. Ou ka pèmèt avi Lakay yo nan reglaj navigatè a, epi limen sa a ankò."],
+    ["desk.due", "A reminder is due.", "Un rappel arrive à échéance.", "Gen yon rapèl ki rive."], ["desk.wait1", "One reminder waits.", "Un rappel attend.", "Yon rapèl ap tann."],
+    ["desk.waitN", "{n} reminders wait.", "{n} rappels attendent.", "{n} rapèl ap tann."],
+    /* Build 40, parity item D7: what each key does, for its tip (09-keytips.js) */
+    ["kt.goes", "Goes to {room}", "Va dans {room}", "Ale nan {room}"],
+    ["kt.seg", "{what}: choose this one", "{what} : choisir celui-ci", "{what}: chwazi sa a"],
+    ["kt.sel", "{what}: press to choose from a list", "{what} : appuyez pour choisir dans une liste", "{what}: peze pou chwazi nan yon lis"],
+    ["kt.selPlain", "Press to choose from a list", "Appuyez pour choisir dans une liste", "Peze pou chwazi nan yon lis"],
+    ["kt.room.home", "The day at a glance: takings, sales and what needs seeing to", "La journée d'un coup d'œil : recettes, ventes et ce qui demande attention", "Jounen an nan yon kout je: lajan ki rantre, vant ak sa ki bezwen atansyon"],
+    ["kt.room.web", "Lakay's own browser: sites in tabs, with Clavis to search", "Le navigateur de Lakay : des sites en onglets, avec Clavis pour chercher", "Pwòp navigatè Lakay: sit nan onglè, ak Clavis pou chèche"],
+    ["kt.room.clavis", "Clavis, the family's search engine, in a tab of the browser", "Clavis, le moteur de recherche de la famille, dans un onglet du navigateur", "Clavis, motè rechèch fanmi an, nan yon onglè navigatè a"],
+    ["kt.room.register", "Ring up a sale and take the payment", "Enregistrer une vente et encaisser le paiement", "Fè yon vant epi pran peman an"],
+    ["kt.room.inventory", "Every item sold here: its price, its cost and its stock", "Chaque article vendu ici : son prix, son coût et son stock", "Chak atik yo vann isit la: pri li, sa li koute ak stòk li"],
+    ["kt.room.travel", "The clients' flight bookings, and their payments until paid in full", "Les réservations de vol des clients, et leurs paiements jusqu'au solde", "Rezèvasyon vòl kliyan yo, ak peman yo jiskaske yo peye tout"],
+    ["kt.room.reports", "The figures of any period, from the sealed books", "Les chiffres de toute période, tirés des livres scellés", "Chif nenpòt peryòd, soti nan liv sele yo"],
+    ["kt.room.team", "Who is on the clock, everyone's hours, user IDs and access", "Qui est en service, les heures de chacun, les identifiants et les accès", "Ki moun ki nan sèvis, lè chak moun, idantifyan ak aksè"],
+    ["kt.room.schedule", "The week's shifts, person by person, and the swaps", "Les services de la semaine, personne par personne, et les échanges", "Sèvis semèn nan, moun pa moun, ak echanj yo"],
+    ["kt.room.earnings", "Earnings apart from the sales, the providers, and everyone's pay", "Les gains hors ventes, les fournisseurs, et la paie de chacun", "Lajan ki rantre apa vant yo, konpayi yo, ak peman chak moun"],
+    ["kt.deptAll", "Shows the items of every department", "Affiche les articles de tous les rayons", "Montre atik tout depatman yo"],
+    ["kt.shiftOpen", "Opens this shift", "Ouvre ce service", "Louvri sèvis sa a"],
+    ["kt.tipRoom", "Shows the tips for this room", "Affiche les conseils de cette pièce", "Montre konsèy pyès sa a"],
+    ["kt.display", "How Lakay looks on this device: Day or Night, the size of the words, motion and more", "L'allure de Lakay sur cet appareil : jour ou nuit, la taille des mots, le mouvement et plus", "Jan Lakay parèt sou aparèy sa a: jou oswa lannwit, gwosè mo yo, mouvman ak plis ankò"],
+    ["kt.about", "What Lakay is, which build this is, who made it and its notices", "Ce qu'est Lakay, sa version, qui l'a fait et ses avis", "Sa Lakay ye, ki vèsyon li ye, ki moun ki fè l ak avi li yo"],
+    ["kt.homeSale", "Opens the register, ready to scan", "Ouvre la caisse, prête à scanner", "Louvri kès la, pare pou eskane"],
+    ["kt.homeReceive", "Goods in: the stock goes up as each item is counted", "Arrivage : le stock monte à mesure que chaque article est compté", "Machandiz rive: stòk la monte pandan y ap konte chak atik"],
+    ["kt.homeFind", "Any item's price and stock, by its name or its barcode, without starting a sale", "Le prix et le stock de tout article, par son nom ou son code-barres, sans commencer de vente", "Pri ak stòk nenpòt atik, pa non li oswa kòd ba li, san kòmanse yon vant"],
+    ["kt.real", "Leaves the practice store and sets up your own store's books", "Quitte le magasin d'essai et ouvre les livres de votre propre magasin", "Kite magazen pou pratike a epi louvri liv pwòp magazen pa w"],
+    ["kt.needOpen", "Goes to where this is seen to", "Va là où cela se règle", "Ale kote yo regle sa a"],
+    ["kt.hour", "What was taken in this hour", "Ce qui a été encaissé pendant cette heure", "Lajan ki rantre nan lè sa a"],
+    ["kt.receipt", "Shows this sale's receipt", "Affiche le reçu de cette vente", "Montre resi vant sa a"],
+    ["kt.catAll", "Shows the goods of every department", "Affiche les articles de tous les rayons", "Montre machandiz tout depatman yo"],
+    ["kt.cat", "Shows only this department's goods", "N'affiche que les articles de ce rayon", "Montre sèlman machandiz depatman sa a"],
+    ["kt.svc", "A money transfer or a top-up, recorded apart from the goods", "Un transfert d'argent ou une recharge, enregistré à part des articles", "Yon transfè lajan oswa yon rechaj, anrejistre apa machandiz yo"],
+    ["kt.product", "Adds one to the sale", "En ajoute un à la vente", "Ajoute youn nan vant lan"],
+    ["kt.takeCash", "Takes the payment: cash, a card or a phone", "Encaisse le paiement : espèces, carte ou téléphone", "Pran peman an: lajan kach, kat oswa telefòn"],
+    ["kt.clearTicket", "Empties this sale, to start again", "Vide cette vente, pour recommencer", "Vide vant sa a, pou rekòmanse"],
+    ["kt.payWayPick", "The client pays this way", "Le client paie de cette façon", "Kliyan an peye konsa"],
+    ["kt.invReceive", "Receive goods in: press each item as it is counted", "Recevoir un arrivage : appuyez sur chaque article à mesure qu'il est compté", "Resevwa machandiz: peze chak atik pandan w ap konte l"],
+    ["kt.addItem", "Adds a new item to sell, with its price and its barcode", "Ajoute un nouvel article à vendre, avec son prix et son code-barres", "Ajoute yon nouvo atik pou vann, ak pri li ak kòd ba li"],
+    ["kt.recvDone", "The delivery is in: back to the list", "L'arrivage est rentré : retour à la liste", "Livrezon an antre: tounen nan lis la"],
+    ["kt.dept", "Shows this department's items", "Affiche les articles de ce rayon", "Montre atik depatman sa a"],
+    ["kt.item", "Opens this item: its price, its stock and its details", "Ouvre cet article : son prix, son stock et ses détails", "Louvri atik sa a: pri li, stòk li ak detay li"],
+    ["kt.csvLines", "Every line of every sale in this period, as a spreadsheet file", "Chaque ligne de chaque vente de la période, en fichier de tableur", "Chak liy chak vant nan peryòd sa a, nan yon fichye tablo"],
+    ["kt.csvReceipts", "One row for each receipt of this period, as a spreadsheet file", "Une ligne par reçu de la période, en fichier de tableur", "Yon liy pou chak resi nan peryòd sa a, nan yon fichye tablo"],
+    ["kt.csvStock", "Every item and its stock, as a spreadsheet file", "Chaque article et son stock, en fichier de tableur", "Chak atik ak stòk li, nan yon fichye tablo"],
+    ["kt.print", "Prints this report", "Imprime ce rapport", "Enprime rapò sa a"],
+    ["kt.period", "Shows the figures for this period", "Affiche les chiffres de cette période", "Montre chif yo pou peryòd sa a"],
+    ["kt.toc", "Goes to this part of the page", "Va à cette partie de la page", "Ale nan pati sa a nan paj la"],
+    ["kt.taxEdit", "Change this rate", "Modifier ce taux", "Chanje to sa a"],
+    ["kt.taxAdd", "Adds a sales tax rate", "Ajoute un taux de taxe", "Ajoute yon to taks"],
+    ["kt.payWay", "Turns this way of paying on or off at the register", "Active ou désactive ce moyen de paiement à la caisse", "Limen oswa etenn mwayen peman sa a nan kès la"],
+    ["kt.changePw", "Change the password that opens the books", "Changer le mot de passe qui ouvre les livres", "Chanje modpas ki louvri liv yo"],
+    ["kt.newMaster", "A new Master Key: the way back in if the password is lost", "Une nouvelle Clé maîtresse : le moyen de rentrer si le mot de passe est perdu", "Yon nouvo Kle Mèt: fason pou antre si modpas la pèdi"],
+    ["kt.privacy", "What Lakay keeps, where it keeps it, and who can read it", "Ce que Lakay garde, où il le garde, et qui peut le lire", "Sa Lakay kenbe, ki kote li kenbe l, ak ki moun ki ka li l"],
+    ["kt.saveBackup", "A file of the whole store's books, sealed: it opens only with the password or the Master Key", "Un fichier de tous les livres du magasin, scellé : il ne s'ouvre qu'avec le mot de passe ou la Clé maîtresse", "Yon fichye tout liv magazen an, sele: li louvri sèlman ak modpas la oswa Kle Mèt la"],
+    ["kt.restore", "Brings a store's books back from a backup file", "Ramène les livres d'un magasin depuis un fichier de sauvegarde", "Remete liv yon magazen soti nan yon fichye sovgad"],
+    ["kt.licSave", "Saves the licence as a text file", "Enregistre la licence en fichier texte", "Anrejistre lisans lan nan yon fichye tèks"],
+    ["kt.notices", "The licences of other people's software inside Lakay", "Les licences des logiciels d'autrui dans Lakay", "Lisans lojisyèl lòt moun ki anndan Lakay"],
+    ["kt.erase", "Removes the store and its books from this device only; backups and other devices keep theirs", "Retire le magasin et ses livres de cet appareil seulement ; les sauvegardes et les autres appareils gardent les leurs", "Retire magazen an ak liv li sou aparèy sa a sèlman; sovgad yo ak lòt aparèy yo kenbe pa yo"],
+    ["kt.termsPart", "Shows this part of the terms", "Affiche cette partie des conditions", "Montre pati sa a nan kondisyon yo"],
+    ["kt.catAdd", "Adds this category", "Ajoute cette catégorie", "Ajoute kategori sa a"],
+    ["kt.saveHere", "Keeps what you changed in this part", "Garde ce que vous avez changé dans cette partie", "Kenbe sa ou chanje nan pati sa a"],
+    ["kt.news", "What each new build of Lakay brought", "Ce qu'a apporté chaque nouvelle version de Lakay", "Sa chak nouvo vèsyon Lakay pote"],
+    ["kt.chapter", "Opens this chapter", "Ouvre ce chapitre", "Louvri chapit sa a"],
+    ["kt.readAloud", "Reads this chapter aloud", "Lit ce chapitre à voix haute", "Li chapit sa a awotvwa"],
+    ["kt.addPerson", "Adds someone who works here, with a user ID and what they may do", "Ajoute une personne qui travaille ici, avec un identifiant et ce qu'elle peut faire", "Ajoute yon moun k ap travay isit la, ak yon idantifyan ak sa li gen dwa fè"],
+    ["kt.tour", "A guided tour of Lakay, room by room", "Une visite guidée de Lakay, pièce par pièce", "Yon vizit gide Lakay, pyès pa pyès"],
+    ["kt.startLesson", "Starts your next lesson", "Commence votre prochaine leçon", "Kòmanse pwochen leson ou"],
+    ["kt.schAdd", "Adds a shift to the week", "Ajoute un service à la semaine", "Ajoute yon sèvis nan semèn nan"],
+    ["kt.fillUsual", "Fills this week with the usual week's shifts", "Remplit cette semaine avec les services de la semaine habituelle", "Ranpli semèn sa a ak sèvis semèn abityèl la"],
+    ["kt.fillLast", "Copies the shifts of the week before into this week", "Copie les services de la semaine d'avant dans celle-ci", "Kopye sèvis semèn anvan an nan semèn sa a"],
+    ["kt.keepUsual", "Keeps this week's shifts as the usual week, to fill the next weeks in one press", "Garde les services de cette semaine comme semaine habituelle, pour remplir les suivantes d'un seul geste", "Kenbe sèvis semèn sa a kòm semèn abityèl, pou ranpli lòt semèn yo yon sèl kou"],
+    ["kt.writeCom", "Write the commission of the entries that have none; until then they count as nothing", "Écrire la commission des entrées qui n'en ont pas ; jusque-là elles comptent pour rien", "Ekri komisyon antre ki pa genyen; jiskaske sa fèt, yo pa konte"],
+    ["kt.tvNew", "Records a new booking for a client", "Enregistre une nouvelle réservation pour un client", "Anrejistre yon nouvo rezèvasyon pou yon kliyan"],
+    ["kt.tvPay", "Records a payment from the client towards this booking", "Enregistre un paiement du client pour cette réservation", "Anrejistre yon peman kliyan an fè pou rezèvasyon sa a"],
+    ["kt.tab", "Shows this part of the room", "Affiche cette partie de la pièce", "Montre pati sa a nan pyès la"],
+    ["kt.nhNew", "A blank tab, ready for an address or a search", "Un onglet vide, prêt pour une adresse ou une recherche", "Yon onglè vid, pare pou yon adrès oswa yon rechèch"],
+    ["kt.nhSearch", "Search the web from the address bar", "Chercher sur le web depuis la barre d'adresse", "Chèche sou entènèt la nan ba adrès la"],
+    ["kt.nhClavis", "Clavis, the family's search engine, in its own tab", "Clavis, le moteur de recherche de la famille, dans son propre onglet", "Clavis, motè rechèch fanmi an, nan pwòp onglè pa l"],
+    ["kt.nhHist", "Every site you opened, kept for you only, in the sealed books", "Chaque site que vous avez ouvert, gardé pour vous seulement, dans les livres scellés", "Chak sit ou louvri, kenbe pou ou sèlman, nan liv sele yo"],
+    ["kt.nhClear", "Choose what to clear: your history, the sites' cookies and the files they keep", "Choisir quoi effacer : votre historique, les cookies des sites et les fichiers qu'ils gardent", "Chwazi sa pou efase: istorik ou, cookie sit yo ak fichye yo kenbe"],
+    ["kt.fx", "Asks Clavis for the day's rate, in its tab; nothing leaves this device before you press", "Demande à Clavis le taux du jour, dans son onglet ; rien ne quitte cet appareil avant votre geste", "Mande Clavis to jou a, nan onglè li; anyen pa kite aparèy sa a anvan ou peze"],
+    ["kt.practiceAs", "Try the store as this person, with what they may do", "Essayer le magasin comme cette personne, avec ce qu'elle peut faire", "Eseye magazen an tankou moun sa a, ak sa li gen dwa fè"],
+    ["kt.snooze", "Puts this reminder off: it rings again then", "Reporte ce rappel : il sonnera de nouveau à ce moment", "Ranvwaye rapèl sa a: l ap sonnen ankò lè sa a"],
+    ["kt.remAdd", "Adds this reminder: it rings at the time set", "Ajoute ce rappel : il sonne à l'heure choisie", "Ajoute rapèl sa a: l ap sonnen lè ou chwazi a"],
+    ["kt.cancel", "Closes this without changing anything", "Ferme sans rien changer", "Fèmen san chanje anyen"],
+    ["kt.close", "Closes this", "Ferme ceci", "Fèmen sa a"],
+    ["kt.save", "Keeps what you wrote", "Garde ce que vous avez écrit", "Kenbe sa ou ekri a"],
+    ["kt.gotIt", "Closes this message", "Ferme ce message", "Fèmen mesaj sa a"],
+    ["kt.next", "Goes on to the next step", "Passe à l'étape suivante", "Ale nan pwochen etap la"],
+    ["kt.remove", "Takes this away", "Retire ceci", "Retire sa a"],
+    ["kt.delete", "Deletes this", "Supprime ceci", "Efase sa a"],
+    ["kt.edit", "Change this", "Modifier ceci", "Chanje sa a"],
+    ["kt.back", "Goes back one step", "Revient d'une étape", "Tounen yon etap"],
+    ["kt.clockIn", "Starts your shift on the time clock", "Commence votre service à la pointeuse", "Kòmanse sèvis ou sou revèy travay la"],
+    ["kt.clockOut", "Ends your shift on the time clock", "Termine votre service à la pointeuse", "Fini sèvis ou sou revèy travay la"],
+    ["kt.breakStart", "Your break begins: its time is counted apart", "Votre pause commence : son temps est compté à part", "Poz ou kòmanse: tan li konte apa"],
+    ["kt.breakEnd", "Back from the break", "Retour de pause", "Tounen soti nan poz"],
+    ["kt.clockKeys", "Your shift: take a break, or clock out", "Votre service : une pause, ou le départ", "Sèvis ou: pran yon poz, oswa soti"],
+    ["kt.practiceReset", "Puts back the sample goods and sales, as at the start", "Remet les articles et les ventes d'exemple, comme au début", "Remete machandiz ak vant egzanp yo, tankou okòmansman"],
+    ["kt.receiptPrint", "Prints this receipt", "Imprime ce reçu", "Enprime resi sa a"],
+    ["kt.readGuide", "How each room works, in plain words", "Comment fonctionne chaque pièce, en mots simples", "Kijan chak pyès mache, an mo senp"],
+    ["kt.approve", "Approves this swap: the shifts change hands", "Approuve cet échange : les services changent de mains", "Apwouve echanj sa a: sèvis yo chanje men"],
+    ["kt.refuse", "Refuses this swap: the shifts stay as they were", "Refuse cet échange : les services restent comme avant", "Refize echanj sa a: sèvis yo rete jan yo te ye"],
+    ["kt.lessonRead", "Opens this lesson's chapter in the Guidebook", "Ouvre le chapitre du Guide de cette leçon", "Louvri chapit Gid la pou leson sa a"],
+    ["kt.lessonQuiz", "Answer this lesson's questions", "Répondre aux questions de cette leçon", "Reponn kesyon leson sa a"],
+    ["kt.quickCash", "Puts this amount in as the cash the client gives", "Inscrit ce montant comme l'argent que donne le client", "Mete montan sa a kòm lajan kliyan an bay"],
+    ["kt.cashDone", "Records the sale in the books", "Inscrit la vente dans les livres", "Ekri vant lan nan liv yo"],
+    ["kt.payPart", "Records this part of the payment; the rest is taken next", "Inscrit cette partie du paiement ; le reste est pris ensuite", "Ekri pati peman sa a; rès la ap pran apre"],
+    ["kt.itReceive", "Adds goods received to this item's stock", "Ajoute au stock de cet article les marchandises reçues", "Ajoute machandiz ki rive yo nan stòk atik sa a"],
+    ["kt.itCorrect", "Adds to the stock or takes from it, with the reason", "Ajoute au stock ou en retire, avec la raison", "Ajoute nan stòk la oswa retire ladan l, ak rezon an"],
+    ["kt.archive", "Takes this item off the register and the lists; its history stays in the books", "Retire cet article de la caisse et des listes ; son historique reste dans les livres", "Retire atik sa a nan kès la ak nan lis yo; istwa li rete nan liv yo"],
+    ["kt.unarchive", "Puts this item back on the register and in the lists", "Remet cet article dans la caisse et dans les listes", "Remete atik sa a nan kès la ak nan lis yo"],
+    ["kt.saveAnother", "Saves this item and opens an empty form for the next", "Enregistre cet article et ouvre une fiche vide pour le suivant", "Anrejistre atik sa a epi louvri yon fich vid pou pwochen an"],
+    ["kt.rcSave", "Adds what was received to the stock, in the books", "Ajoute au stock ce qui a été reçu, dans les livres", "Ajoute sa ki rive a nan stòk la, nan liv yo"],
+    ["kt.newPw", "For someone who forgot theirs; they choose their own the next time they sign in", "Pour qui a oublié le sien ; la personne choisit le sien à sa prochaine connexion", "Pou yon moun ki bliye pa l; li chwazi pa l pwochen fwa li konekte"],
+    ["kt.giveBack", "Lets this person sign in again, with a new first password", "Permet à cette personne de se connecter à nouveau, avec un nouveau premier mot de passe", "Pèmèt moun sa a konekte ankò, ak yon nouvo premye modpas"],
+    ["kt.retire", "This person can no longer sign in; everything they did stays in the books", "Cette personne ne peut plus se connecter ; tout ce qu'elle a fait reste dans les livres", "Moun sa a pa ka konekte ankò; tout sa li fè rete nan liv yo"],
+    ["kt.pAdd", "Adds this person to the team, with their user ID and first password", "Ajoute cette personne à l'équipe, avec son identifiant et son premier mot de passe", "Ajoute moun sa a nan ekip la, ak idantifyan li ak premye modpas li"],
+    ["kt.bkMake", "Writes this booking in the books", "Inscrit cette réservation dans les livres", "Ekri rezèvasyon sa a nan liv yo"],
+    ["kt.tpTake", "Records this payment towards the booking", "Inscrit ce paiement pour la réservation", "Ekri peman sa a pou rezèvasyon an"],
+    ["kt.snNew", "Puts a new sticky note on the screen", "Pose une nouvelle note sur l'écran", "Mete yon nouvo nòt sou ekran an"],
+    ["kt.calcCopy", "Copies the figure shown, to paste it elsewhere", "Copie le nombre affiché, pour le coller ailleurs", "Kopye chif ki parèt la, pou kole l yon lòt kote"],
+    ["kt.lang", "Shows Lakay in this language", "Affiche Lakay dans cette langue", "Montre Lakay nan lang sa a"],
+    ["kt.enterSignIn", "Opens the store's books, with your user ID and password", "Ouvre les livres du magasin, avec votre identifiant et votre mot de passe", "Louvri liv magazen an, ak idantifyan ou ak modpas ou"],
+    ["kt.enterPractice", "Opens the practice store: sample goods and sales, to try everything", "Ouvre le magasin d'essai : des articles et des ventes d'exemple, pour tout essayer", "Louvri magazen pou pratike a: atik ak vant egzanp, pou eseye tout bagay"],
+    ["kt.introRestore", "Brings the store here from its backup file", "Ramène le magasin ici depuis son fichier de sauvegarde", "Mennen magazen an isit la soti nan fichye kopi li"],
+    ["kt.introJoin", "Joins a store kept on another device, with its joining file and pairing code", "Rejoint un magasin tenu sur un autre appareil, avec son fichier d'adhésion et son code d'appariement", "Antre nan yon magazen ki sou yon lòt aparèy, ak fichye pou antre a ak kòd pou konekte a"],
+    ["kt.gTaken", "The money taken today; press for the day's report", "L'argent encaissé aujourd'hui ; appuyez pour le rapport du jour", "Lajan ki rantre jodi a; peze pou rapò jou a"],
+    ["kt.gSales", "Today's sales; press for the latest ones", "Les ventes du jour ; appuyez pour les dernières", "Vant jodi a; peze pou dènye yo"],
+    ["kt.gProfit", "Today's profit; press for the day's report", "Le bénéfice du jour ; appuyez pour le rapport du jour", "Benefis jodi a; peze pou rapò jou a"],
+    ["kt.gLow", "The items low on stock; press to see them", "Les articles dont le stock est bas ; appuyez pour les voir", "Atik ki ba nan stòk; peze pou wè yo"],
+    ["kt.personEdit", "Opens this person's details: their user ID and what they may do", "Ouvre la fiche de cette personne : son identifiant et ce qu'elle peut faire", "Louvri fich moun sa a: idantifyan li ak sa li gen dwa fè"],
+    ["kt.personCard", "Shows this person's shifts on the clock this week", "Affiche les services pointés de cette personne cette semaine", "Montre sèvis moun sa a fè semèn sa a"],
+    ["kt.tvFilter", "Shows only these bookings", "N'affiche que ces réservations", "Montre sèlman rezèvasyon sa yo"],
+    ["kt.tvAll", "Shows every booking", "Affiche toutes les réservations", "Montre tout rezèvasyon yo"],
+    ["kt.contents", "Shows or hides the list of the licence's parts", "Affiche ou cache la liste des parties de la licence", "Montre oswa kache lis pati lisans lan"],
+    ["kt.licRead", "Shows the whole licence here", "Affiche toute la licence ici", "Montre tout lisans lan isit la"],
+    ["kt.licence", "Who owns Lakay, and what no one else may do with it", "À qui appartient Lakay, et ce que personne d'autre ne peut en faire", "Ki moun ki mèt Lakay, ak sa pèsonn lòt pa ka fè avè l"],
+    ["kt.terms", "What Lakay does with the store's data, and the terms of using it", "Ce que Lakay fait des données du magasin, et les conditions de son utilisation", "Sa Lakay fè ak done magazen an, ak kondisyon pou itilize l"],
+    ["kt.reset", "Choose what to put back as it was at first; the books are not touched", "Choisir ce qui revient comme au début ; les livres ne sont pas touchés", "Chwazi sa pou remete jan li te ye okòmansman; liv yo pa touche"],
+    ["kt.nwFold", "Folds this build's news away", "Replie les nouvelles de cette version", "Pliye nouvèl vèsyon sa a"],
+    ["kt.nwMore", "Shows all of this build's news", "Affiche toutes les nouvelles de cette version", "Montre tout nouvèl vèsyon sa a"],
+    ["kt.lockNow", "Locks the books now; the password opens them again", "Verrouille les livres maintenant ; le mot de passe les rouvre", "Fèmen liv yo kounye a; modpas la louvri yo ankò"],
     
     
     
@@ -10122,6 +10294,164 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
 })();
 
 /* LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
+   Build 40: a tip on every key, after Clavis's (Clavis Build 112, src/tips.js). The owner's answer of 25 December 2026, "All of D2
+   to D7", brings item D7 of the parity list; her words for Clavis (26 November 2026): "the pointer tips that say the names of the
+   buttons and the functions for the entire app". Since Build 24 a key that shows no words has had its name at once (09-nametip.js);
+   now a key with words has a tip too, after a short pause under the pointer, as Clavis's (450 ms), or when it is reached with the
+   keyboard: its name, and on a second line what it does. The tip is the name tip's own small card, dressed in the colours of the
+   surface beneath, so it turns with the night as every surface does. Nothing on a touch screen, where a tip only covers the finger.
+   What a key does is found, in this order: its own data-tip; a line for that very key or for its kind (a room, a department, a
+   period, an item, a chapter, a choice in a row of choices, a list); its words, in the language shown, among the keys every dialog
+   has (Save, Cancel, Close...); and last its own title, when that says more than its words. The words are in 01-i18n.js (kt.*), in
+   English, French and Kreyòl. */
+"use strict";
+(function () {
+  var t = E.t, doc = document;
+  var ROOMS = ["home", "register", "inventory", "travel", "reports", "team", "schedule", "earnings", "web", "clavis", "learn", "guide", "settings", "studio"];
+  function txt(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+  /* the words without the emoji and marks before them */
+  function plain(s) { return txt(s).replace(/^[\u2190-\u2bff\u2600-\u27bf\ufe0f\u200d\s]+/, "").replace(/^(?:[\ud83c-\ud83e][\udc00-\udfff][\ufe0f\u200d\s]*)+/, "").replace(/[▾▴▸◂]\s*$/, "").trim(); }
+  function low(s) { return plain(s).toLowerCase(); }
+  /* the key's lines as the eye reads them (innerText), each in its own letters: a line drawn in capitals on the screen is
+     given back as it is written, from the key's own text */
+  function lines(el) {
+    var s = "", raw = txt(el.textContent || ""); try { s = el.innerText; } catch (e) { }
+    if (!s || !/\S/.test(s)) s = raw;
+    var lowRaw = raw.toLowerCase();
+    return String(s).split(/\n+/).map(function (l) {
+      var x = txt(l), i = x ? lowRaw.indexOf(x.toLowerCase()) : -1;
+      return plain(i >= 0 ? raw.substr(i, x.length) : x);
+    }).filter(Boolean);
+  }
+  function has(k) { return E.has(k); }
+  function first(s) { var m = /^(.+?[.!?])(?:\s|$)/.exec(String(s || "")); return m ? m[1] : String(s || ""); }
+  function words(el) { return /[A-Za-zÀ-ɏ]{2,}/.test((el.textContent || "").replace(/\s+/g, " ")); }
+
+  /* ---------- the rooms, by their names in the language shown ---------- */
+  function roomNamed(name) { var n = low(name); for (var i = 0; i < ROOMS.length; i++) if (low(t("room." + ROOMS[i])) === n) return ROOMS[i]; return null; }
+  function roomLine(r) { return has("kt.room." + r) ? t("kt.room." + r) : has("lede." + r) ? first(t("lede." + r)) : ""; }
+  function goes(r) { return t("kt.goes", { room: t("room." + r) }); }
+
+  /* ---------- the label of a row of choices, or of a list ---------- */
+  function fieldLabel(el) {
+    var f = el.closest(".field, .display-row, .form-row, label");
+    if (f) {
+      var l = f.querySelector("label, .field-label, :scope > span, :scope > b");
+      if (l && !l.contains(el)) { var s = plain(l.textContent); if (s) return s; }
+    }
+    return "";
+  }
+  function groupLabel(el) {
+    var g = el.closest('[role="radiogroup"], .seg'); var s = g ? plain(g.getAttribute("aria-label")) : "";
+    return s || fieldLabel(g || el);
+  }
+
+  /* ---------- a line for a key, or for its kind: [where it is, what it does] ---------- */
+  var KINDS = [
+    /* the side menu, Home's room tiles and Learning's room tips */
+    [".nav-btn[data-room]", function (el) { return roomLine(el.getAttribute("data-room")); }],
+    [".hm-tiles .hm-tile, .hm-rooms .hm-tile", function (el, nm) { var r = roomNamed(nm); return r ? roomLine(r) : ""; }],
+    [".learn-tip-room", "kt.tipRoom"],
+    /* the capsule of top keys */
+    ["#displayBtn", "kt.display"], ["#guideBtn", function () { return first(t("lede.guide")); }], ["#aboutBtn", "kt.about"],
+    /* Home */
+    ["#homeSale", "kt.homeSale"], ["#homeReceive", "kt.homeReceive"], ["#homeFind", "kt.homeFind"], ["#heroNext", "kt.real"],
+    [".hm-need-k", function (el, nm) { return low(nm) === low(t("low.receive")) ? t("low.receiveTip") : t("kt.needOpen"); }],
+    [".hm-chip", function (el) { var ti = plain(el.getAttribute("title") || el.__tipTitle || ""), r = roomNamed(ti);
+      return r ? goes(r) : ti === plain(t("home.newSale")) ? t("kt.homeSale") : ti === plain(t("home.recentTitle")) ? t("kt.receipt") : ti; }],
+    ["#hxTaken", "kt.gTaken"], ["#hxSales", "kt.gSales"], ["#hxProfit", "kt.gProfit"], ["#hxLow", "kt.gLow"],
+    [".hx-date", function () { return goes("schedule"); }], [".hm-col", "kt.hour"], [".hm-sale", "kt.receipt"], [".hm .hx-btn.quiet", function () { return goes("reports"); }],
+    /* the register */
+    [".reg-pick .chips .chip", function (el, nm) { return low(nm) === low(t("all")) ? t("kt.catAll") : t("kt.cat"); }],
+    ["#regRecordSvc", "kt.svc"], [".reg-pick .product, #regResults .product", "kt.product"], ["#takeCash", "kt.takeCash"], [".quick-cash .key", "kt.quickCash"], ["#cashDone", "kt.cashDone"], ["#payPart", "kt.payPart"], ["#clearTicket", "kt.clearTicket"],
+    [".pay-way", "kt.payWayPick"],
+    /* Inventory */
+    ["#invReceive", "kt.invReceive"], ["#addItem", "kt.addItem"], ["#invReceiving .key", "kt.recvDone"],
+    ["#invTab-all", "kt.deptAll"], [".inv-tabs .inv-tab[id^='invTab-'], #invDepts .inv-dept", "kt.dept"],
+    ["#invRows .row-key, #invRows .grid-row", function () { return doc.getElementById("invReceiving") ? t("low.receiveTip") : t("kt.item"); }],
+    /* Reports */
+    ["#repCsv", "kt.csvLines"], ["#repCsvReceipts", "kt.csvReceipts"], ["#repCsvStock", "kt.csvStock"], ["#repPrint", "kt.print"],
+    [".period-row .chip, .ea-spanbar .chip", "kt.period"],
+    /* Settings */
+    [".set-nav .chip, .lcd-toc button", "kt.toc"], ["#taxList .link", "kt.taxEdit"], ["#taxAdd", "kt.taxAdd"], ["#setPayWays .pay-toggle", "kt.payWay"],
+    ["#verifyKey", "set.verifyIntro"], ["#changePw", "kt.changePw"], ["#newMaster", "kt.newMaster"], ["#privacyLink", "kt.privacy"], ["#saveBackup", "kt.saveBackup"], ["#restoreBackup", "kt.restore"],
+    [".lcd-toc summary", "kt.contents"], [".lic-text summary", "kt.licRead"], [".lic-save", "kt.licSave"], [".lic-notices", "kt.notices"], ["#eraseKey", "kt.erase"], [".tp-part", "kt.termsPart"], ["#catAddKey", "kt.catAdd"],
+    ["#set-store [type='submit'], #setStoreSave, #setPaySave, #set-travel [type='submit'], #set-pay [type='submit']", "kt.saveHere"],
+    /* the Guidebook */
+    ["#guideNews, #aboutNews", "kt.news"], ["#aboutLicence", "kt.licence"], ["#aboutTerms", "kt.terms"], ["#dispRefresh", "top.refreshTip"], ["#dispReset", "kt.reset"],
+    [".lk-nw-more", function (el) { return el.getAttribute("aria-expanded") === "true" ? t("kt.nwFold") : t("kt.nwMore"); }], [".guide-key", "kt.chapter"], ["#guideArticle .key.small", "kt.readAloud"],
+    /* Team, Learning, the schedule, Earnings, Travel */
+    /* the keys inside the dialogs: each says what it does, by what it says in the language shown */
+    ["#itReceive", "kt.itReceive"], ["#itCorrect", "kt.itCorrect"], ["#itSaveAnother", "kt.saveAnother"], ["#rcSave", "kt.rcSave"],
+    ["#itArchive", function (el, nm) { return low(nm) === low(t("inv.unarchive")) ? t("kt.unarchive") : t("kt.archive"); }],
+    ["#pNewPw", function (el, nm) { return low(nm) === low(t("people.giveBack")) ? t("kt.giveBack") : t("kt.newPw"); }],
+    ["#pRetire", "kt.retire"], ["#pSave", function (el, nm) { return low(nm) === low(t("people.add")) ? t("kt.pAdd") : ""; }],
+    ["#bkSave", function (el, nm) { return low(nm) === low(t("tv.make")) ? t("kt.bkMake") : ""; }],
+    ["#tpSave", function (el, nm) { return low(nm) === low(t("tv.take")) ? t("kt.tpTake") : ""; }],
+    ["#snNew", "kt.snNew"], [".calc-copy", "kt.calcCopy"], [".lk-lp-row", "kt.lang"],
+    /* the door */
+    ["#introEnter", function () { return doc.getElementById("introPractice") ? t("kt.enterSignIn") : t("kt.enterPractice"); }],
+    ["#introPractice", "kt.enterPractice"], ["#introRestore", "kt.introRestore"], ["#introJoin", "kt.introJoin"],
+    ["#doorDisplay", "kt.display"], ["#doorAbout", "kt.about"],
+    ["#addPerson", "kt.addPerson"], ["#peopleList .row-key", "kt.personEdit"], ["#teamHours .row-key", "kt.personCard"], ["#learnTour", "kt.tour"], ["#learnNext", "kt.startLesson"],
+    ["#schAdd", "kt.schAdd"], [".sch-chip", "kt.shiftOpen"], ["#schFillUsual", "kt.fillUsual"], ["#schFillLast", "kt.fillLast"], ["#schKeep", "kt.keepUsual"],
+    ["[id^='eaWriteCom']", "kt.writeCom"], [".chip[data-f]", function (el) { return el.getAttribute("data-f") === "all" ? t("kt.tvAll") : t("kt.tvFilter"); }], ["#tvNew", "kt.tvNew"], ["[id^='tvPay-']", "kt.tvPay"],
+    [".inv-tabs .inv-tab", "kt.tab"],
+    /* the browser's Home */
+    ["#nh-new", "kt.nhNew"], ["#nh-search", function (el) { return /clavis/i.test(el.textContent || "") ? t("kt.nhClavis") : t("kt.nhSearch"); }], ["#nh-hist", "kt.nhHist"], ["#nh-clear", "kt.nhClear"], [".nh-fx-k", "kt.fx"],
+    /* the status panel */
+    [".as-keys .key", "kt.practiceAs"],
+    /* the reminders (Build 40) */
+    [".rp-snz", "kt.snooze"], ["#alertsReminders [type='submit']", "kt.remAdd"]];
+  /* the keys every dialog has, found by their words in the language shown */
+  var LABELS = [["cancel", "kt.cancel"], ["close", "kt.close"], ["save", "kt.save"], ["gotIt", "kt.gotIt"], ["next", "kt.next"], ["remove", "kt.remove"],
+    ["delete", "kt.delete"], ["edit", "kt.edit"], ["back", "kt.back"], ["rep.print", "kt.print"], ["home.open", "kt.needOpen"], ["learn.tour", "kt.tour"],
+    ["clock.in", "kt.clockIn"], ["clock.out", "kt.clockOut"], ["clock.breakStart", "kt.breakStart"], ["clock.breakEnd", "kt.breakEnd"], ["home.clockKeys", "kt.clockKeys"],
+    ["practice.reset", "kt.practiceReset"], ["practice.real", "kt.real"], ["receipt.print", "kt.receiptPrint"], ["home.readGuide", "kt.readGuide"],
+    ["sch.approve", "kt.approve"], ["lockNow", "kt.lockNow"], ["learn.showMe", "learn.showMeTip"], ["sch.refuse", "kt.refuse"], ["learn.read", "kt.lessonRead"], ["learn.quiz", "kt.lessonQuiz"]];
+  var byLabel = { lang: null, map: null };
+  function labelMap() {
+    if (byLabel.lang === E.lang && byLabel.map) return byLabel.map;
+    var m = {};
+    LABELS.forEach(function (x) { if (has(x[0])) { var w = low(t(x[0])); if (w && !m[w]) m[w] = x[1]; } });
+    byLabel.lang = E.lang; byLabel.map = m; return m;
+  }
+  function said(v, el, nm) { if (!v) return ""; if (typeof v === "function") return txt(v(el, nm)); return has(v) ? txt(t(v)) : ""; }
+
+  /* ---------- the name and the line of a key ---------- */
+  /* a shift on the schedule shows only its hours: its name is its title, who and which day */
+  var NAMES = [[".sch-chip", function (el) { return plain(el.getAttribute("title") || el.__tipTitle || ""); }]];
+  function nameOf(el) {
+    for (var i = 0; i < NAMES.length; i++) { var hit = false; try { hit = el.matches(NAMES[i][0]); } catch (e) { } if (hit) { var nm = NAMES[i][1](el); if (nm) return nm; } }
+    var ls = lines(el); if (ls.length) return ls[0].length > 64 ? ls[0].slice(0, 62).replace(/\s+\S*$/, "") + "…" : ls[0];
+    return plain(el.getAttribute("aria-label") || el.getAttribute("title") || el.__tipTitle || "");
+  }
+  function doesOf(el, nm) {
+    var own = el.getAttribute("data-tip"); if (own) return txt(own);
+    for (var i = 0; i < KINDS.length; i++) { var k = KINDS[i]; var hit = false; try { hit = el.matches(k[0]); } catch (e) { } if (hit) { var s = said(k[1], el, nm); if (s) return s; } }
+    var lab = labelMap()[low(nm)]; if (lab) return t(lab);
+    if (el.getAttribute("role") === "radio" || (el.parentElement && el.parentElement.classList.contains("seg"))) { var g = groupLabel(el); if (g) return t("kt.seg", { what: g }); }
+    if (el.classList.contains("sel")) { var f = fieldLabel(el) || plain(el.getAttribute("aria-label")); return f ? t("kt.sel", { what: f }) : t("kt.selPlain"); }
+    var r = roomNamed(nm); if (r && el.closest(".dock, .hm, .learn-tip-rooms")) return roomLine(r);
+    var ti = plain(el.getAttribute("title") || el.__tipTitle || el.getAttribute("aria-label") || "");
+    /* its title, when that says more than its words: "Alerts: what needs seeing to" under "Alerts" gives what follows the name */
+    if (ti && low(ti).indexOf(low(nm)) === 0) { var rest = ti.slice(nm.length).replace(/^[\s:;,.·]+/, ""); if (rest) return rest.charAt(0).toUpperCase() + rest.slice(1); }
+    else if (ti && low(ti) !== low(nm) && low(nm).indexOf(low(ti)) < 0) return ti;
+    return "";
+  }
+  /* a key with words: {title: its name, line: what it does}; null when none is known */
+  function tipOf(el) {
+    /* a key of figures alone gives no tip (the calculator's digits), except the quick amounts of cash, which say what they do */
+    var sums = false; try { sums = el.matches(".quick-cash .key"); } catch (e) { }
+    if (!el || !(words(el) || sums)) return null;
+    var nm = nameOf(el); if (!nm) return null;
+    var line = doesOf(el, nm);
+    return line ? { title: nm, line: line } : null;
+  }
+  E.keyTips = { tipOf: tipOf, nameOf: nameOf, doesOf: doesOf, plain: plain };
+})();
+
+/* LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
    The name tip (Build 24), as Carpe Diem and the other apps of the Offline Project have it: when the pointer rests on a
    key that shows no words of its own (an emoji, a mark, a swatch), its name appears just above it, in a small label
    dressed in the colours of the surface beneath the key, with a pointer to the key. A paper's swatch shows a chip of its
@@ -10129,11 +10459,16 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
    and for a moment when a swatch is touched. It takes the place of the browser's own small tooltip, which it keeps aside
    while it shows and gives back after.
    A key gives its name by data-tip-name (with data-tip-day and data-tip-night), or by its title or its aria-label: a
-   title such as "Day or night: the lamp of the whole store" shows "Day or night" with the rest on a second line. */
+   title such as "Day or night: the lamp of the whole store" shows "Day or night" with the rest on a second line.
+   Build 40 (parity item D7, after Clavis's tips): a key with words of its own has a tip too, in the same card: its name, and
+   what it does on the second line (09-keytips.js). It comes after a short pause under the pointer (450 ms, as Clavis's), so
+   that a pointer passing over the keys raises nothing, and goes at once when the pointer leaves, a key is pressed or typed,
+   the page scrolls or the window changes size. A key with no words still shows its name at once, as since Build 24. */
 "use strict";
 (function () {
-  var doc = document, tip = null, cur = null, touchWait = null;
-  var KEYS = '[data-tip-name],button,[role="button"],a.key,summary';
+  var doc = document, tip = null, cur = null, touchWait = null, wait = null, pending = null;
+  var KEYS = '[data-tip-name],button,[role="button"],a.key,summary,[role="tab"]';
+  var PAUSE = 450;   /* Clavis's pause before a key with words shows its tip */
   function night() { return doc.documentElement.getAttribute("data-theme") === "night"; }
 
   /* ---------- colours: the surface beneath a key, as the eye sees it ---------- */
@@ -10148,10 +10483,26 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     if (!c || c[3] < .5) c = night() ? [22, 21, 34, 1] : [255, 255, 255, 1];
     return [c[0], c[1], c[2], 1];
   }
+  /* Build 40: a surface painted with a gradient alone (a dialog, a card) has no colour of its own to read; its colour is the mean
+     of its first gradient's stops, so that a key inside a dialog is dressed in the dialog's own light or dark, not the shade behind it */
+  function firstGradient(img) {
+    var s = String(img || ""), i = s.indexOf("linear-gradient(");
+    if (i !== 0) return "";
+    for (var d = 0, j = i + 15; j < s.length; j++) { if (s[j] === "(") d++; else if (s[j] === ")") { d--; if (d === 0) return s.slice(i, j + 1); } }
+    return "";
+  }
+  function gradientColour(img) {
+    var g = firstGradient(img), cs = g.match(/rgba?\([^)]*\)/g); if (!cs || cs.length < 2) return null;
+    /* each stop counts by how opaque it is, so that a clear stop does not darken the mean */
+    var t = [0, 0, 0], a = 0, n = 0;
+    cs.forEach(function (x) { var c = rgba(x); if (c) { t[0] += c[0] * c[3]; t[1] += c[1] * c[3]; t[2] += c[2] * c[3]; a += c[3]; n++; } });
+    return n && a > 0 ? [t[0] / a, t[1] / a, t[2] / a, a / n] : null;
+  }
   function surface(el) {
     var base = pageColour(), layers = [];
     for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
-      var c = null; try { c = rgba(getComputedStyle(n).backgroundColor); } catch (e) { }
+      var c = null, st = null; try { st = getComputedStyle(n); c = rgba(st.backgroundColor); } catch (e) { }
+      if ((!c || c[3] <= .04) && st) { var g = gradientColour(st.backgroundImage); if (g && g[3] > .04) c = g; }
       if (c && c[3] > .04) { layers.push(c); if (c[3] >= .98) break; }
     }
     var out = base;
@@ -10191,23 +10542,37 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     else if (text.length > 48) { var dot = text.indexOf(". "); if (dot > 0 && dot < 60) { line = text.slice(dot + 2); text = text.slice(0, dot); } }
     return { title: text, line: line, note: note };
   }
+  /* a key's tip: its name at once when it shows no words (Build 24), or its name and what it does after the pause (Build 40) */
+  function tipFor(el) {
+    var n = nameOf(el); if (n) { n.now = true; return n; }
+    var k = null; try { k = E.keyTips ? E.keyTips.tipOf(el) : null; } catch (e) { k = null; }
+    if (k) { k.now = false; return k; }
+    return null;
+  }
   function keyAt(target) {
     try {
       if (!target || !target.closest) return null;
       if (target.closest("[data-no-tip],#name-tip,.fab")) return null;
       var el = target.closest(KEYS);
-      return el && nameOf(el) ? el : null;
+      return el && tipFor(el) ? el : null;
     } catch (e) { return null; }
   }
 
   /* ---------- showing and hiding ---------- */
   function giveBack(el) { try { if (el && el.__tipTitle != null) { if (!el.hasAttribute("title")) el.setAttribute("title", el.__tipTitle); el.__tipTitle = null; } } catch (e) { } }
-  function hide() { if (tip) { tip.classList.remove("show"); tip.style.display = "none"; } giveBack(cur); cur = null; }
+  function hide() { clearTimeout(wait); wait = null; pending = null; if (tip) { tip.classList.remove("show"); tip.style.display = "none"; } giveBack(cur); cur = null; }
+  /* a key with words: its tip after the pause, if the pointer or the focus is still on it */
+  function later(el) {
+    clearTimeout(wait); pending = el;
+    wait = setTimeout(function () { wait = null; pending = null; if (el.isConnected && doc.contains(el)) show(el); }, PAUSE);
+  }
+  function offer(el) { var n = tipFor(el); if (!n) return; if (cur && cur !== el) hide(); if (n.now) { clearTimeout(wait); pending = null; show(el); } else later(el); }
   function show(el) {
-    var n = nameOf(el); if (!n) return;
+    var n = tipFor(el); if (!n) return;
     if (cur && cur !== el) giveBack(cur);
     if (el.hasAttribute("title")) { el.__tipTitle = el.getAttribute("title"); el.removeAttribute("title"); }
-    if (!el.hasAttribute("aria-label")) { try { el.setAttribute("aria-label", n.title + (n.line ? ", " + n.line : "")); } catch (e) { } }
+    /* a key with no words is given its name for those who hear the page; a key with words is already called by them */
+    if (n.now && !el.hasAttribute("aria-label")) { try { el.setAttribute("aria-label", n.title + (n.line ? ", " + n.line : "")); } catch (e) { } }
     if (!tip || !doc.contains(tip)) {
       tip = doc.getElementById("name-tip") || doc.createElement("div");
       tip.id = "name-tip"; tip.setAttribute("role", "tooltip"); tip.setAttribute("aria-hidden", "true");
@@ -10235,24 +10600,30 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     if (e.pointerType === "touch") return;
     if (cur && !doc.contains(cur)) hide();
     var k = keyAt(e.target);
-    if (k) { if (k !== cur) show(k); } else if (cur) hide();
+    if (k) { if (k !== cur && k !== pending) offer(k); } else if (cur || pending) hide();
   }, true);
   doc.addEventListener("focusin", function (e) {
     try { if (!e.target.matches(":focus-visible")) return; } catch (x) { }
-    var k = keyAt(e.target); if (k) show(k); else if (cur) hide();
+    var k = keyAt(e.target); if (k) offer(k); else if (cur || pending) hide();
   }, true);
-  doc.addEventListener("focusout", function () { if (cur) hide(); }, true);
+  doc.addEventListener("focusout", function () { if (cur || pending) hide(); }, true);
   doc.addEventListener("pointerdown", function (e) {
     var k = keyAt(e.target);
     if (k && e.pointerType === "touch" && k.hasAttribute("data-tip-name")) { show(k); clearTimeout(touchWait); touchWait = setTimeout(hide, 1600); }
-    else if (cur) hide();
+    else if (cur || pending) hide();
   }, true);
-  doc.addEventListener("pointerout", function (e) { if (!e.relatedTarget && cur) hide(); }, true);
+  doc.addEventListener("pointerout", function (e) { if (!e.relatedTarget && (cur || pending)) hide(); }, true);
   doc.addEventListener("click", function () { setTimeout(function () { if (cur && !doc.contains(cur)) hide(); }, 0); }, true);
-  doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur) hide(); }, true);
-  doc.addEventListener("scroll", function () { if (cur) hide(); }, true);
-  try { window.addEventListener("blur", function () { if (cur) hide(); }); } catch (e) { }
-  E.nameTip = { show: show, hide: hide, nameOf: function (el) { var n = nameOf(el); return n ? n.title : ""; } };
+  /* Escape puts any tip away; typing puts away a key's tip with words (Clavis's rule), and Tab brings the next key's */
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (cur || pending) hide(); return; }
+    if (/^(Shift|Control|Alt|Meta|Tab|CapsLock)$/.test(e.key)) return;
+    if (pending || (cur && !(tipFor(cur) || {}).now)) hide();
+  }, true);
+  doc.addEventListener("scroll", function () { if (cur || pending) hide(); }, true);
+  doc.addEventListener("wheel", function () { if (cur || pending) hide(); }, { capture: true, passive: true });
+  try { window.addEventListener("blur", function () { if (cur || pending) hide(); }); window.addEventListener("resize", function () { if (cur || pending) hide(); }); } catch (e) { }
+  E.nameTip = { show: show, hide: hide, nameOf: function (el) { var n = nameOf(el); return n ? n.title : ""; }, tipOf: tipFor, pause: PAUSE };
 })();
 
 /* EMPORIUM | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
@@ -14042,6 +14413,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     if (n && !dot) a.appendChild(h("span.cnt", { "aria-hidden": "true" })); else if (!n && dot) dot.remove();
     a.setAttribute("aria-label", t("top.alerts") + (n ? " (" + n + ")" : ""));
     a.classList.toggle("ringing", pad().reminders.some(function (r) { return !r.done && new Date(r.at).getTime() <= now; }));
+    if (E.deskAlerts) E.deskAlerts.count(R.dueCount());   /* Build 40: the Mac's number on Lakay's icon in the Dock, kept in step */
   };
   R.press = function (k, b) {
     if (k === "calc") { closePop(); return calc.toggle(); }
@@ -14076,14 +14448,25 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     var text = h("input#remText", { type: "text", maxlength: "160", placeholder: t("rem.what"), autocomplete: "off" });
     var d = new Date(Date.now() + 3600000); d.setMinutes(0, 0, 0);
     var at = h("input#remWhen", { type: "datetime-local", value: d.getFullYear() + "-" + U.pad2(d.getMonth() + 1) + "-" + U.pad2(d.getDate()) + "T" + U.pad2(d.getHours()) + ":00" });
-    var list = h("ul.rp-list");
+    var list = h("ul.rp-list"), tonight = new Date(); tonight.setHours(23, 59, 59, 999);
+    /* Build 40 (parity item D6, Clavis's bell): a reminder that waits by tonight, as the Alerts key's dot counts them, can be put off
+       for three days or a week, from its own time or from now, whichever is later; it rings again then */
+    function snooze(r, days, key) {
+      return h("button.key.sm.rp-snz", { type: "button", "data-days": String(days), onclick: function () {
+        var q = pad(), to = null;
+        q.reminders.forEach(function (x) { if (x.id === r.id) { to = new Date(Math.max(Date.parse(x.at) || 0, Date.now()) + days * 864e5); x.at = to.toISOString(); x.rung = false; } });
+        if (!to) return;
+        save(q, "reminder.snoozed").then(function () { snd("soft"); ui.toast(t("rem.snoozed", { t: when(to.toISOString()) })); again(); });
+      } }, t(key));
+    }
     p.reminders.slice().sort(function (a, b) { return a.at < b.at ? -1 : 1; }).forEach(function (r) {
-      var late = !r.done && new Date(r.at).getTime() <= Date.now();
+      var late = !r.done && new Date(r.at).getTime() <= Date.now(), waits = !r.done && new Date(r.at).getTime() <= tonight.getTime();
       list.appendChild(h("li" + (r.done ? ".done" : "") + (late ? ".late" : ""), null, [
         h("button.rp-check", { type: "button", "aria-pressed": String(!!r.done), title: t("rem.done"), "aria-label": t("rem.done"), onclick: function () {
           var q = pad(); q.reminders.forEach(function (x) { if (x.id === r.id) x.done = !x.done; }); save(q, "reminder.done").then(again);
         } }, r.done ? "✓" : ""),
-        h("div.rp-text", null, [h("span", null, r.text), h("small", null, when(r.at))]),
+        h("div.rp-text", null, [h("span", null, r.text), h("small", null, when(r.at)),
+          waits ? h("div.rp-snooze", null, [snooze(r, 3, "rem.snooze3"), snooze(r, 7, "rem.snooze7")]) : null]),
         h("button.rp-del", { type: "button", title: t("delete"), "aria-label": t("delete"), onclick: function () {
           var q = pad(); q.reminders = q.reminders.filter(function (x) { return x.id !== r.id; }); save(q, "reminder.deleted").then(again);
         } }, "×")]));
@@ -14095,6 +14478,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
       save(q, "reminder.added").then(function () { snd("sale"); again(); });
     } }, [text, h("div.rp-row", null, [at, h("button.key.primary.sm", { type: "submit" }, t("rem.add"))])]);
     box.appendChild(head("🔔", "rail.bell")); box.appendChild(list); box.appendChild(form);
+    var desk = E.deskAlerts && E.deskAlerts.row(again); if (desk) box.appendChild(desk);   /* Build 40: the desktop alerts (36-desk-alerts.js) */
   }
   R.reminders = bellPanel;
   /* reminders ring when they come due */
@@ -14102,7 +14486,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     if (!B.isOpen) return;
     var p = pad(), now = Date.now(), rang = false;
     p.reminders.forEach(function (r) { if (!r.done && !r.rung && new Date(r.at).getTime() <= now) { r.rung = true; rang = true; ui.toast("🔔 " + r.text, "good"); } });
-    if (rang) { snd("welcome"); save(p, "reminder.rang"); } else R.badges();
+    if (rang) { snd("welcome"); save(p, "reminder.rang"); if (E.deskAlerts) E.deskAlerts.due(); } else R.badges();
   }, 20000);
 
   /* 🛒 a new sale: straight to the register, ready to scan */
@@ -18522,6 +18906,10 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
   function call(name) { var args = [].slice.call(arguments, 1); return post(name, args).then(null, function () { return null; }); }
   /* Lakay's desktop program answers the clipboard's mailbox a few times a second (window.__lakayDesk): only there are tabs asked for */
   function hostable() { return !!channel() && !!W.__lakayDesk; }
+  /* Build 40: the reminders' desktop alerts (36-desk-alerts.js) reach the program on this same route; on the iPhone, the iPad and the
+     Fire tablet (the app's own views over Lakay) they are not offered */
+  WB.call = call; WB.channel = channel; WB.hostable = hostable;
+  WB.inShell = function () { return !!(phone() || views()); };
   /* on iPhone, iPad and the Fire tablet: the shell's own browser view over Lakay, one page at a time (as Clavis's on phones) */
   function viewer() {
     try { if (W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers.lakayBrowse) return function (u, priv) { W.webkit.messageHandlers.lakayBrowse.postMessage(JSON.stringify({ url: u, night: night(), lang: E.lang, private: !!priv })); return true; }; } catch (e) { }
@@ -19841,6 +20229,9 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
   var U = E.util, h = U.h, t = E.t, ui = E.ui;
   function NT(en, fr, ht) { return [en, fr, ht]; }
   var NEWS = [
+    ["40", NT("Every key now says what it does. Rest the pointer on a key with words for a moment, or reach it with the Tab key, and a small card gives its name and what it does, as Clavis's keys do; a key with only a symbol still shows its name at once, and touching the screen shows no card. A reminder due by tonight has two new keys, Snooze 3 days and Snooze 1 week. Desktop alerts, off at first, can be turned on under Alerts, below your reminders. On Windows, a notice comes at the corner of the screen, and Lakay's key on the taskbar lights up when a reminder comes due while Lakay is behind other windows. On the Mac, Lakay's icon in the Dock shows how many reminders are due today, and hops once when one comes due. In the web app, your browser shows the notice. An alert says only how many reminders wait, never what one says.",
+      "Chaque touche dit maintenant ce qu'elle fait. Laissez le pointeur un instant sur une touche qui porte des mots, ou atteignez-la avec la touche Tab, et une petite carte donne son nom et ce qu'elle fait, comme les touches de Clavis ; une touche qui ne porte qu'un symbole montre toujours son nom tout de suite, et toucher l'écran ne montre aucune carte. Un rappel dû d'ici ce soir a deux nouvelles touches, Reporter de 3 jours et Reporter d'une semaine. Les alertes du bureau, désactivées au départ, peuvent être activées dans Alertes, sous vos rappels. Sous Windows, un avis apparaît au coin de l'écran, et la touche de Lakay dans la barre des tâches s'allume quand un rappel arrive à échéance pendant que Lakay est derrière d'autres fenêtres. Sur le Mac, l'icône de Lakay dans le Dock montre combien de rappels sont dus aujourd'hui, et sautille une fois quand l'un d'eux arrive à échéance. Dans l'app web, votre navigateur affiche l'avis. Une alerte ne dit que combien de rappels attendent, jamais ce que dit l'un d'eux.",
+      "Chak bouton di sa li fè kounye a. Kite flèch la yon ti moman sou yon bouton ki gen mo, oswa rive sou li ak bouton Tab la, epi yon ti kat bay non li ak sa li fè, tankou bouton Clavis yo; yon bouton ki gen yon senbòl sèlman toujou montre non li touswit, epi lè ou touche ekran an, okenn kat pa parèt. Yon rapèl ki pou anvan aswè a gen de nouvo bouton, Ranvwaye 3 jou ak Ranvwaye 1 semèn. Alèt sou òdinatè a, ki etenn okòmansman, ka limen nan Alèt, anba rapèl ou yo. Sou Windows, yon avi parèt nan kwen ekran an, epi bouton Lakay la nan ba travay la limen lè yon rapèl rive pandan Lakay dèyè lòt fenèt. Sou Mac la, ikòn Lakay la nan Dock la montre konbyen rapèl ki pou jodi a, epi li sote yon fwa lè youn rive. Nan aplikasyon web la, navigatè w la montre avi a. Yon alèt di sèlman konbyen rapèl ki ap tann, li pa janm di sa youn ladan yo di.")],
     ["39", NT("The window opens at the size you left it. On Windows and the Mac, Lakay keeps its window's size each time you change it, and opens at that size the next time; the very first time, it opens over most of the screen. On a Mac with macOS 26, Lakay's logo shows whole in the Dock, on the Desktop and in the list of apps, with no grey square around it, once this build has opened once. Clavis 209 is carried.",
       "La fenêtre s'ouvre à la taille où vous l'avez laissée. Sous Windows et sur le Mac, Lakay garde la taille de sa fenêtre chaque fois que vous la changez, et s'ouvre à cette taille la fois suivante ; la toute première fois, elle s'ouvre sur la plus grande partie de l'écran. Sur un Mac avec macOS 26, le logo de Lakay s'affiche en entier dans le Dock, sur le Bureau et dans la liste des apps, sans carré gris autour, dès que cette version s'est ouverte une fois. Clavis 209 est inclus.",
       "Fenèt la louvri nan gwosè ou te kite l la. Sou Windows ak sou Mac la, Lakay kenbe gwosè fenèt li chak fwa ou chanje l, epi li louvri nan gwosè sa a pwochen fwa a; premye fwa a menm, li louvri sou pi fò nan ekran an. Sou yon Mac ki gen macOS 26, logo Lakay la parèt tout antye nan Dock la, sou Biwo a ak nan lis aplikasyon yo, san okenn kare gri bò kote l, depi vèsyon sa a louvri yon fwa. Clavis 209 ladan l.")],
@@ -19914,6 +20305,86 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
       list.appendChild(card);
     });
     return ui.dialog({ title: t("news.title"), emoji: "✨", wide: true, body: [list], focus: ".lk-nw", actions: [{ label: t("close"), kind: "primary" }] });
+  };
+})();
+
+/* LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
+   Build 40: the reminders' desktop alerts. The owner's answer (25 December 2026), "All of D2 to D7", brings item D6 of the parity
+   list: Clavis's bell (Clavis's src/side.js), whose reminders each have their snooze (20-rail.js, the Alerts panel) and whose "Desktop
+   alerts give one summary while the app is open". Off until the person turns them on, in the Alerts panel, on this device. Then:
+     - once each time the books are opened, if reminders wait by tonight: "One reminder waits." or "3 reminders wait.";
+     - when a reminder comes due while Lakay is not the window in front: "A reminder is due." (in front, Lakay's own ring and its
+       toast already say so).
+   Never what a reminder says: the computer's notice shows only a count and these fixed words, so it tells nothing of a person's
+   own reminders to whoever stands at the counter. The ways, by device:
+     - Lakay's program on the Mac: the number on Lakay's icon in the Dock, kept in step with the reminders while the books are open
+       and taken away when they lock, and one hop of the icon when a reminder comes due (desktop/lakay_web.py, op_alert). Apple's web
+       view has no notices of its own, which is why Clavis's way cannot be used there;
+     - Lakay's program on Windows: a notice from Lakay at the corner of the screen, and Lakay's key on the taskbar lit until Lakay is
+       in front (the same op_alert);
+     - the web app in a browser: the browser's own notice, which the browser asks the person to allow once;
+     - the iPhone, iPad and Fire apps: not offered (a phone's app runs only while it is in front, where Lakay's own ring is heard). */
+"use strict";
+(function () {
+  var U = E.util, h = U.h, t = E.t, B = E.books, ui = E.ui, W = window;
+  var DA = E.deskAlerts = {}, shownN = -1, refused = false;
+  function on() { return U.prefGet("deskAlerts", "0") === "1"; }
+  /* the way this device gives the alert: "mac" or "win" (Lakay's program), "web" (a browser's own notices), or "" (not offered) */
+  DA.way = function () {
+    var web = E.web || {};
+    try { if (web.hostable && web.hostable()) return web.channel() === "mac" ? "mac" : "win"; } catch (e) { }
+    try { if (web.inShell && web.inShell()) return ""; } catch (e) { }
+    try { if (typeof W.Notification === "function" && W.isSecureContext !== false) return "web"; } catch (e) { }
+    return "";
+  };
+  function count() { return E.rail && E.rail.dueCount && B.isOpen ? E.rail.dueCount() : 0; }
+  function front() { try { return !document.hidden && document.hasFocus(); } catch (e) { return true; } }
+  function words(due, n) { return due ? t("desk.due") : n === 1 ? t("desk.wait1") : t("desk.waitN", { n: n }); }
+  /* one alert: due (a reminder has just come due) or the summary of what waits */
+  function tell(due) {
+    var w = DA.way(), n = count(); if (!w || !on() || !B.isOpen) return false;
+    if (!due && !n) return false;
+    var say = due ? !front() : true;
+    if (w === "web") {
+      if (!say) return false;
+      try { if (W.Notification.permission !== "granted") return false; new W.Notification("Lakay", { body: words(due, n), tag: "lakay-reminders" }); return true; } catch (e) { return false; }
+    }
+    shownN = n;
+    E.web.call("alert", { n: w === "mac" ? n : 0, due: !!due, say: say && w === "win", title: "Lakay", body: say && w === "win" ? words(due, n) : "" });
+    return true;
+  }
+  DA.due = function () { return tell(true); };
+  DA.summary = function () { return tell(false); };
+  /* the Mac's number on the Dock icon, kept in step with the reminders; none once the books lock or the alerts are turned off */
+  DA.count = function (n) {
+    if (DA.way() !== "mac") return;
+    var v = on() && B.isOpen ? Math.max(0, n | 0) : 0;
+    if (v === shownN) return; shownN = v;
+    E.web.call("alert", { n: v, due: false, say: false, title: "Lakay", body: "" });
+  };
+  B.on("lock", function () { DA.count(0); });
+  /* once each time the books are opened: the summary, after a few seconds, as Clavis gives its own */
+  B.on("open", function () { shownN = -1; setTimeout(function () { if (B.isOpen) { DA.summary(); DA.count(count()); } }, 6000); });
+
+  function turn(v, again) {
+    var w = DA.way(); refused = false;
+    if (!v) { U.prefSet("deskAlerts", "0"); DA.count(0); again(); return; }
+    if (w !== "web") { U.prefSet("deskAlerts", "1"); DA.count(count()); again(); return; }
+    var ask = null;
+    try { ask = W.Notification.permission === "granted" ? Promise.resolve("granted") : Promise.resolve(W.Notification.requestPermission()); } catch (e) { ask = Promise.resolve("denied"); }
+    ask.then(function (p) {
+      if (p === "granted") U.prefSet("deskAlerts", "1"); else { U.prefSet("deskAlerts", "0"); refused = true; }
+      again();
+    }, function () { U.prefSet("deskAlerts", "0"); refused = true; again(); });
+  }
+  /* the row at the foot of the reminders, in the Alerts panel; none where the device has no way to give them */
+  DA.row = function (again) {
+    var w = DA.way(); if (!w) return null;
+    var lit = on() && !(w === "web" && !(W.Notification && W.Notification.permission === "granted"));
+    return h("div.desk-row#deskAlerts", null, [
+      h("div.desk-text", null, [h("b", null, t("desk.h")), h("p", null, t("desk.b")), h("p.desk-how", null, t({ mac: "desk.mac", win: "desk.win", web: "desk.web" }[w])),
+        refused ? h("p.desk-no", { role: "status" }, t("desk.refused")) : null]),
+      ui.seg([["1", t("on")], ["0", t("off")]], lit ? "1" : "0", function (v) { turn(v === "1", again); }, t("desk.h"))]);
   };
 })();
 

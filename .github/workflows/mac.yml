@@ -88,6 +88,35 @@ jobs:
           print("Both readings answered.")
           EOF
 
+      - name: Put a number on the Dock icon as the app will (Build 40)
+        # With Desktop alerts turned on in the Alerts panel, how many reminders wait is the number on Lakay's
+        # icon in the Dock, and the icon hops once when a reminder comes due while another program is in front
+        # (desktop/lakay_web.py, op_alert). The app's own call is made here, on GitHub's Mac, before the app is
+        # built (at once, as there is no app's main thread here), and the number is read back and taken away.
+        run: |
+          python3 - <<'EOF'
+          import os, sys
+          sys.path.insert(0, os.path.join(os.getcwd(), "desktop"))
+          import lakay_web as L
+          from PyObjCTools import AppHelper
+          from AppKit import NSApplication
+          AppHelper.callAfter = lambda f, *a, **k: f(*a, **k)
+          tile = NSApplication.sharedApplication().dockTile()
+          if L.op_alert({"n": 3, "due": False, "say": False}) is not True:
+              sys.exit("The app's call was not made.")
+          got = tile.badgeLabel()
+          print("The number on the icon: %r" % got)
+          if got != "3":
+              sys.exit("The Dock did not keep the number.")
+          L.op_alert({"n": 3, "due": True})
+          print("A reminder come due: the hop was asked for (an informational request, %d)" % L.NSInformationalRequest)
+          L.op_alert({"n": 0})
+          print("Taken away: %r" % tile.badgeLabel())
+          if tile.badgeLabel() not in ("", None):
+              sys.exit("The number could not be taken away.")
+          print("The number was shown, read back and taken away.")
+          EOF
+
       - name: Build Lakay.app
         run: |
           python3 -m PyInstaller --noconfirm --clean desktop/mac/emporium-mac.spec 2>&1 | tail -n 8

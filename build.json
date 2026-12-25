@@ -1,7 +1,7 @@
 {
-  "build": 39,
-  "date": "2026-12-24",
-  "stage": "Lakay Build 39 (24 December 2026): at the owner's words of the same day, \"I also want the app's windows to remember the last size that it was set at on my devices and reopen to that same size the same way it is done on Ingenium and Phaistos\": on Windows and the Mac the window opens at the size it was left at, and the first time over most of the screen (Ingenium's recipe). And \"the Lakay and Lares logos are shrunken on my 16in Macbook pro's apps list and on its desktop and dock, it is smaller and encassed in a light greyish square that I hate\": on a Mac with macOS 26 Lakay gives its own copy, its Desktop shortcuts and the Dock the Spiral coin whole, as a custom icon, which macOS shows as it is (Ingenium's recipe). Clavis 209 is carried.",
+  "build": 40,
+  "date": "2026-12-25",
+  "stage": "Lakay Build 40 (25 December 2026): at the owner's answer of the same day, \"All of D2 to D7\", to the parity list's whole features, D7 and D6. D7, a tip on every key, as Clavis's tips (Clavis Build 112, tips.js), at the owner's words for Clavis of 26 November 2026, \"the pointer tips that say the names of the buttons and the functions for the entire app\": every key with words, in every room, panel, dialog and on the door, shows its name and what it does after 450 ms under the pointer or when reached with the keyboard, in English, French and Kreyòl, never by touch; a key with no words keeps its name tip (Build 24). D6, the reminders' snooze and desktop alerts, as Clavis's bell: Snooze 3 days and Snooze 1 week; desktop alerts, off at first, where the device can give them (a notice on Windows, the number on the Dock icon on the Mac, the browser's notice in the web app), saying only how many reminders wait.",
   "relays": [],
   "search": "https://duckduckgo.com/?q=",
   "contact": ""

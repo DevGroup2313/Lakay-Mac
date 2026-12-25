@@ -270,9 +270,147 @@ def op_outside(url):
         return False
 
 
+# ---------------------------------------------------------------- Build 40: the desktop alerts of the reminders
+# The owner's answer (25 December 2026), "All of D2 to D7", gives Lakay the reminders' snooze and a desktop alert, as Clavis's bell has
+# them (Clavis's src/side.js: "Desktop alerts that give one summary while the app is open"). Clavis gives its summary with the web view's
+# own notices, which Apple's web view on the Mac does not have at all, so Lakay's program gives it with the computer's own means, and
+# only once the person has turned Desktop alerts on in the Alerts panel (the page asks; nothing here acts by itself):
+#   - on the Mac, how many reminders wait is the number on Lakay's icon in the Dock (none: no number), and the icon hops once when a
+#     reminder comes due while another program is in front (NSDockTile, requestUserAttention: neither asks the Mac for a permission);
+#   - on Windows, a notice from Lakay at the corner of the screen (the notification area's own balloon, which Windows 10 and 11 show
+#     as a notice), and Lakay's key on the taskbar lights up until Lakay is brought in front (FlashWindowEx), when a reminder comes due
+#     while another program is in front.
+# The page sends only a count and its own fixed words ("A reminder is due.", "3 reminders wait."): never what a reminder says, so a
+# notice on the screen tells nothing of a person's own reminders to whoever stands at the counter.
+NSInformationalRequest = 10          # AppKit: the icon hops once (NSCriticalRequest, 0, would hop until Lakay is in front)
+FLASHW_TRAY, FLASHW_TIMERNOFG = 0x2, 0xC
+_ALERT = {"icon": None, "front": None}
+
+
+def _platform():
+    return sys.platform
+
+
+def op_alert(o=None):
+    """{n: how many reminders wait (0 to 999), due: a reminder has just come due, say: show a notice, title, body: the notice's words}"""
+    o = o if isinstance(o, dict) else {}
+    try:
+        n = int(o.get("n") or 0)
+    except (TypeError, ValueError):
+        n = 0
+    n = max(0, min(n, 999))
+    due, say = o.get("due") is True, o.get("say") is True
+    title = " ".join(str(o.get("title") or "Lakay").split())[:60] or "Lakay"
+    body = " ".join(str(o.get("body") or "").split())[:160] if say else ""
+    p = _platform()
+    if p == "darwin":
+        return _mac_alert(n, due)
+    if p == "win32":
+        return _win_alert(due, title, body)
+    return False
+
+
+def _mac_alert(n, due):
+    from PyObjCTools import AppHelper
+
+    def run():
+        try:
+            from AppKit import NSApplication
+            app = NSApplication.sharedApplication()
+            app.dockTile().setBadgeLabel_(str(n) if n > 0 else "")
+            if due and not app.isActive():
+                app.requestUserAttention_(NSInformationalRequest)
+        except Exception:
+            _log("the Dock could not be told how many reminders wait", True)
+    AppHelper.callAfter(run)
+    return True
+
+
+def _front():
+    """whether a window of this program is the one in front (use_readers, Build 35); False where it cannot be read"""
+    if _ALERT["front"] is None:
+        r = _USE["read"] if _USE["read"] is not None else use_readers()
+        _ALERT["front"] = r[1] if r else False
+    f = _ALERT["front"]
+    try:
+        return bool(f()) if f else False
+    except Exception:
+        return False
+
+
+def _win_alert(due, title, body):
+    w = _S["window"]
+    form = getattr(w, "native", None) if w is not None else None
+    if form is None:
+        return False
+    from System import Action
+    in_front = _front()
+
+    def run():
+        try:
+            if body:
+                win_notice(form, title, body)
+            if due and not in_front:
+                win_flash(form)
+        except Exception:
+            _log("Windows could not be told that a reminder waits", True)
+    form.BeginInvoke(Action(run))
+    return True
+
+
+def win_notice(form, title, body):
+    """a notice from Lakay at the corner of the screen: the notification area's balloon, with Lakay's own icon; Lakay's small icon there
+    shows only while the notice does, and a press on the notice brings Lakay in front"""
+    import clr
+    clr.AddReference("System.Windows.Forms")
+    clr.AddReference("System.Drawing")
+    from System.Windows.Forms import NotifyIcon, ToolTipIcon, FormWindowState
+    from System.Drawing import Icon
+    ni = _ALERT["icon"]
+    if ni is None:
+        ni = NotifyIcon()
+        try:
+            ni.Icon = Icon.ExtractAssociatedIcon(sys.executable)
+        except Exception:
+            ni.Icon = form.Icon
+        ni.Text = "Lakay"
+
+        def gone(sender, args):
+            ni.Visible = False
+
+        def pressed(sender, args):
+            ni.Visible = False
+            try:
+                if form.WindowState == FormWindowState.Minimized:
+                    form.WindowState = FormWindowState.Normal
+                form.Activate()
+            except Exception:
+                pass
+        ni.BalloonTipClosed += gone
+        ni.BalloonTipClicked += pressed
+        _ALERT["icon"] = ni
+    ni.Visible = True
+    ni.ShowBalloonTip(10000, title, body, getattr(ToolTipIcon, "None"))
+    return ni
+
+
+def win_flash(form):
+    """Lakay's key on the taskbar lights up until Lakay is brought in front"""
+    import ctypes
+    from ctypes import wintypes as w
+
+    class FLASHWINFO(ctypes.Structure):
+        _fields_ = [("cbSize", w.UINT), ("hwnd", w.HWND), ("dwFlags", w.DWORD), ("uCount", w.UINT), ("dwTimeout", w.DWORD)]
+    u = ctypes.WinDLL("user32")   # a private handle: the program's other calls keep their own types
+    u.FlashWindowEx.restype, u.FlashWindowEx.argtypes = w.BOOL, [ctypes.POINTER(FLASHWINFO)]
+    fi = FLASHWINFO(ctypes.sizeof(FLASHWINFO), int(form.Handle.ToInt64()), FLASHW_TRAY | FLASHW_TIMERNOFG, 0, 0)
+    u.FlashWindowEx(ctypes.byref(fi))
+    return True
+
+
 OPS = {"hello": op_hello, "open": op_open, "close": op_close, "show": op_show, "go": op_go, "load": op_load, "layout": op_layout,
        "rest": op_rest, "theme": op_theme, "clear": op_clear, "find": op_find, "print": op_print, "zoom": op_zoom, "solid": op_solid,
-       "who": op_who, "folder": op_folder, "outside": op_outside}
+       "who": op_who, "folder": op_folder, "outside": op_outside, "alert": op_alert}
 
 
 # ---------------------------------------------------------------- Build 35: a hand on a shown tab is use of Lakay
