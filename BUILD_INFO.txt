@@ -1,9 +1,9 @@
 Lakay
-Build: 42
+Build: 43
 Date: 25 December 2026
-Stage: Lakay Build 42 (25 December 2026): at the owner's report of the same day, "The practice store line is not translated in the different languages, please fix it.": the practice store's first words follow the language. Its name (the line under the logo), its sample owner's name, its tax, two sample bookings' sites and one's reason, and its two sample onboarding tasks were written into its books in the language Lakay spoke on the day it was made, and stayed in it; while they still read as first written, they are now shown in the language chosen, at once. A name the owner changed stays as written; nothing is written into the books for it; a real store is never touched. The practice store's line goes on to a second, balanced line rather than be cut; a real store's keeps its single line. What's new has the card in the eight languages.
+Stage: Lakay Build 43 (25 December 2026): found in Build 42's previews, before the owner saw them: dates and joined words read as each language writes them. In Portuguese a date without its year ended in a stray "de" ("30 de dez. de") on the travel cards, in Earnings and under Schedae's notes, since the year was cut off the end of the short form; E.fmtDate has a form without the year in each language, and E.fmtDay gives it for this year's days. In Portuguese and Italian a preposition and the article after it are joined where a word put into a line begins with an article in small letters ("Reservado no site da companhia aérea", "Prenotato sul sito della compagnia aerea"; Build 42 had shown "em o" and "su il"). The travel cards write the day of the week as the schedule writes it short (German "Mi", Dutch "Wo", where three letters cut from the whole name gave "Mit" and "Woe"); the other six languages read as before. What's new has the card in the eight languages.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: e584e1af556e61698a709e6880da99304b9db5ccc9b2045021c9f8bda74f4de8
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 2f8cdfd1c74edd8a73d35e8780e95b00086559928d09742d642093359c6f54b6
+SHA-256 of app/Lakay.html, the app itself: ff5c55a0528ef45271ef35d40708f9f2d213d77d8bfd808cd7b0e039f7a2fbba
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): d03140db408b90108b7f780353daf928d5bb8d8b5a0b2d6237ec5eadae36c368
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).

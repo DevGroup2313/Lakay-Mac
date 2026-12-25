@@ -1,7 +1,7 @@
 {
-  "build": 42,
+  "build": 43,
   "date": "2026-12-25",
-  "stage": "Lakay Build 42 (25 December 2026): at the owner's report of the same day, \"The practice store line is not translated in the different languages, please fix it.\": the practice store's first words follow the language. Its name (the line under the logo), its sample owner's name, its tax, two sample bookings' sites and one's reason, and its two sample onboarding tasks were written into its books in the language Lakay spoke on the day it was made, and stayed in it; while they still read as first written, they are now shown in the language chosen, at once. A name the owner changed stays as written; nothing is written into the books for it; a real store is never touched. The practice store's line goes on to a second, balanced line rather than be cut; a real store's keeps its single line. What's new has the card in the eight languages.",
+  "stage": "Lakay Build 43 (25 December 2026): found in Build 42's previews, before the owner saw them: dates and joined words read as each language writes them. In Portuguese a date without its year ended in a stray \"de\" (\"30 de dez. de\") on the travel cards, in Earnings and under Schedae's notes, since the year was cut off the end of the short form; E.fmtDate has a form without the year in each language, and E.fmtDay gives it for this year's days. In Portuguese and Italian a preposition and the article after it are joined where a word put into a line begins with an article in small letters (\"Reservado no site da companhia aérea\", \"Prenotato sul sito della compagnia aerea\"; Build 42 had shown \"em o\" and \"su il\"). The travel cards write the day of the week as the schedule writes it short (German \"Mi\", Dutch \"Wo\", where three letters cut from the whole name gave \"Mit\" and \"Woe\"); the other six languages read as before. What's new has the card in the eight languages.",
   "langs": [
     "en",
     "fr",
