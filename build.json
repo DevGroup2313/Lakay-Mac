@@ -1,7 +1,17 @@
 {
-  "build": 40,
+  "build": 41,
   "date": "2026-12-25",
-  "stage": "Lakay Build 40 (25 December 2026): at the owner's answer of the same day, \"All of D2 to D7\", to the parity list's whole features, D7 and D6. D7, a tip on every key, as Clavis's tips (Clavis Build 112, tips.js), at the owner's words for Clavis of 26 November 2026, \"the pointer tips that say the names of the buttons and the functions for the entire app\": every key with words, in every room, panel, dialog and on the door, shows its name and what it does after 450 ms under the pointer or when reached with the keyboard, in English, French and Kreyòl, never by touch; a key with no words keeps its name tip (Build 24). D6, the reminders' snooze and desktop alerts, as Clavis's bell: Snooze 3 days and Snooze 1 week; desktop alerts, off at first, where the device can give them (a notice on Windows, the number on the Dock icon on the Mac, the browser's notice in the web app), saying only how many reminders wait.",
+  "stage": "Lakay Build 41 (25 December 2026): at the owner's answer of the same day, \"All of D2 to D7\", to the parity list's whole features, D2, the last of them to be made: eight languages. Spanish, Portuguese (Brazil), Italian, Dutch and German beside English, French and Kreyòl, as Ingenium speaks them: every page, the Guidebook, the terms, What's new, and the keys of the iPhone, iPad and Fire apps; chosen with the flag in the top bar, at the door, in Settings and in Before you begin, and the first time in the device's own language when Lakay has it; dates, months and the voice that reads aloud in each language. The five new languages are drafts: no native speaker has read them yet. D3, D4 and D5 are not made, at the owner's words of the same day.",
+  "langs": [
+    "en",
+    "fr",
+    "ht",
+    "es",
+    "pt",
+    "it",
+    "nl",
+    "de"
+  ],
   "relays": [],
   "search": "https://duckduckgo.com/?q=",
   "contact": ""

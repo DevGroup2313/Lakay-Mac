@@ -118,6 +118,7 @@ A new version of this notice comes with a new release of Lakay, with its
 date; Lakay then asks again.
 
 ============================================================================
-In Lakay, these texts are also given in French and Kreyòl. If a translation
-ever differs from this English text, the English applies. Copyright (c) 2026
-Yannie D. Forest. All rights reserved. See LICENCE.txt.
+In Lakay, these texts are also given in French, Kreyòl, Spanish, Portuguese
+(Brazil), Italian, Dutch and German. If a translation ever differs from this
+English text, the English applies. Copyright (c) 2026 Yannie D. Forest. All
+rights reserved. See LICENCE.txt.

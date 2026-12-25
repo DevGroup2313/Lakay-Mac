@@ -1,9 +1,9 @@
 Lakay
-Build: 40
+Build: 41
 Date: 25 December 2026
-Stage: Lakay Build 40 (25 December 2026): at the owner's answer of the same day, "All of D2 to D7", to the parity list's whole features, D7 and D6. D7, a tip on every key, as Clavis's tips (Clavis Build 112, tips.js), at the owner's words for Clavis of 26 November 2026, "the pointer tips that say the names of the buttons and the functions for the entire app": every key with words, in every room, panel, dialog and on the door, shows its name and what it does after 450 ms under the pointer or when reached with the keyboard, in English, French and Kreyòl, never by touch; a key with no words keeps its name tip (Build 24). D6, the reminders' snooze and desktop alerts, as Clavis's bell: Snooze 3 days and Snooze 1 week; desktop alerts, off at first, where the device can give them (a notice on Windows, the number on the Dock icon on the Mac, the browser's notice in the web app), saying only how many reminders wait.
+Stage: Lakay Build 41 (25 December 2026): at the owner's answer of the same day, "All of D2 to D7", to the parity list's whole features, D2, the last of them to be made: eight languages. Spanish, Portuguese (Brazil), Italian, Dutch and German beside English, French and Kreyòl, as Ingenium speaks them: every page, the Guidebook, the terms, What's new, and the keys of the iPhone, iPad and Fire apps; chosen with the flag in the top bar, at the door, in Settings and in Before you begin, and the first time in the device's own language when Lakay has it; dates, months and the voice that reads aloud in each language. The five new languages are drafts: no native speaker has read them yet. D3, D4 and D5 are not made, at the owner's words of the same day.
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: 061bbad0b0e4f5cb9c23370f3078d17847d56b10e985f89c8dc2cb944f9e4f77
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): b9ceca5fa9cf7c1249587fb6032de2468d639e6065c74647de166c1dca80407c
+SHA-256 of app/Lakay.html, the app itself: 6b08778576126d90df070b2b27dc76e3b98dda8f92838d7e414fd0a86be723b5
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): e750bbc1fae581f3e943eea83dd2c39ec01e5efcfc8566aa3cd0b85e9ef0cddf
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).
