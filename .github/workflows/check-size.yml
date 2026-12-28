@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
+# A check, not a build: does Lakay, as she installs it from the Releases page, open at the size it was left at? The owner's words: Carpe
+# Diem, the Forge and Lakay do "not open to the same window size of the last closed window like the rest of my apps". It runs only when
+# this file or the check itself changes; it makes no app and publishes nothing.
+name: Check that the window opens at the size it was left at
+on:
+  push:
+    paths:
+      - '.github/workflows/check-size.yml'
+      - '.github/size-check/**'
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - name: Get the project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, runs on Node.js 24
+      - name: The app as she installs it, from the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/app" && cd "$RUNNER_TEMP/app"
+          gh release download latest -R "$GITHUB_REPOSITORY" -p Lakay-Mac-Intel.zip
+          ditto -x -k Lakay-Mac-Intel.zip . && ls -la
+      - name: It opens at the size kept, and again at the size it is left at?
+        run: |
+          APP=$(find "$RUNNER_TEMP/app" -maxdepth 3 -name "*.app" | head -n 1); echo "$APP"
+          xattr -cr "$APP"
+          python3 -m pip install --quiet --break-system-packages pyobjc-framework-Quartz 2>/dev/null || python3 -m pip install --quiet pyobjc-framework-Quartz
+          python3 .github/size-check/t_app_size.py "$APP" "~/Library/Application Support/Emporium/window.json"
