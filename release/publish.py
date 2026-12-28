@@ -163,7 +163,12 @@ def main():
     sha = os.environ.get("GITHUB_SHA", "")
     commit = sha[:7]
     name, guide = device()
-    title = "Lakay for %s (latest build)" % name
+    # 28 December 2026: the release's name carries the build and the day, so the newest build is seen as the newest at once (the owner, of
+    # Ingenium's release, whose name had no version and whose date was its first: "the Ingenium new builds are still not on GitHub")
+    _t = time.gmtime()
+    day = "%d %s %d" % (_t.tm_mday, ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+                                     "November", "December")[_t.tm_mon - 1], _t.tm_year)
+    title = "Lakay %s for %s (latest build, %s)" % (build, name, day)
     fname = os.path.basename(path)
     with open(path, "rb") as fh:
         digest = hashlib.sha256(fh.read()).hexdigest()
@@ -214,6 +219,25 @@ def main():
         if gh("release", "edit", TAG, "--title", title, "--notes-file", nf, "--latest").returncode == 0:
             break
         time.sleep(5)
+
+    # 28 December 2026: GitHub shows a release under the day it was first published, though its files are replaced at every build, so the
+    # Releases page and the front page showed a day weeks old (7 November). The first build of each day publishes it again (a draft for a
+    # moment, then published and marked the latest, as before), so the day shown is the newest build's. The links to its files stay the same.
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    r = gh("api", "repos/%s/releases/tags/%s" % (repo, TAG), "--jq", "[.id, .published_at] | @tsv", capture=True)
+    if repo and r.returncode == 0 and r.stdout.strip():
+        rid, pub = (r.stdout.strip().split("\t") + [""])[:2]
+        if pub[:10] != time.strftime("%Y-%m-%d", time.gmtime()):
+            if gh("api", "-X", "PATCH", "repos/%s/releases/%s" % (repo, rid), "-F", "draft=true", capture=True).returncode == 0:
+                for i in range(1, 7):
+                    if gh("api", "-X", "PATCH", "repos/%s/releases/%s" % (repo, rid), "-F", "draft=false", "-f", "make_latest=true",
+                          capture=True).returncode == 0:
+                        print("The release %s is shown under today's date." % title)
+                        break
+                    time.sleep(5 * i)
+                else:
+                    print("::error::the release %s was left as a draft: open it on the Releases page and press Publish release" % TAG)
+                    sys.exit(1)
 
     r = gh("release", "list", "--limit", "50", "--json", "tagName", "-q", ".[].tagName", capture=True)
     for old_tag in (r.stdout.split() if r.returncode == 0 else []):
