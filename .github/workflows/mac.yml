@@ -177,8 +177,25 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent dist/Lakay.app "$RUNNER_TEMP/$ZIP"
           ls -la "$RUNNER_TEMP/$ZIP"
 
+      # 29 December 2026, the owner's standing rule: every app downloads the same way, so each build's page keeps the app under Artifacts
+      - name: Keep the app with this build (under Artifacts on this page, as the owner's other apps keep theirs)
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: lakay-${{ matrix.zip }}
+          path: ${{ runner.temp }}/${{ env.ZIP }}
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 30   # a private repository: its files count against the account's storage
+
       - name: Put it on the Releases page and in builds/
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: python3 release/publish.py "$RUNNER_TEMP/$ZIP" "Mac (${{ matrix.chip }})" "${START_NOTE:-not opened}"
+
+      - name: Say where to download it
+        shell: bash
+        run: |
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Download:** [the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases/latest) · or **lakay-${{ matrix.zip }}** under Artifacts on this page" >> "$GITHUB_STEP_SUMMARY"
