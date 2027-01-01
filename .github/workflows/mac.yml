@@ -2,7 +2,7 @@ name: Lakay for Mac
 
 # Builds Lakay for the Mac on GitHub's own Macs, one app for Apple silicon
 # (M1 and later) and one for Intel, opens each once, and puts each zip on the
-# Releases page ("Lakay for Mac (latest build)") and in this repository's
+# Releases page ("Lakay <build> for Mac (<day>)") and in this repository's
 # builds/ folder. Made after Ingenium's Mac build (build-mac.yml).
 
 on:

@@ -1,6 +1,6 @@
 # Lakay for the Mac
 
-**Build 44, 27 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device.
+**Build 45, 1 January 2027.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device.
 
 ## Download
 
@@ -9,7 +9,7 @@
 | [**Lakay-Mac-Apple-Silicon.zip**](builds/Lakay-Mac-Apple-Silicon.zip) | Macs with Apple silicon (M1 and later), such as the Mac mini | [Download now](https://github.com/DevGroup2313/Lakay-Mac/releases/latest/download/Lakay-Mac-Apple-Silicon.zip) |
 | [**Lakay-Mac-Intel.zip**](builds/Lakay-Mac-Intel.zip) | Macs with an Intel processor, such as a 2019 MacBook Pro | [Download now](https://github.com/DevGroup2313/Lakay-Mac/releases/latest/download/Lakay-Mac-Intel.zip) |
 
-Unzip it, drag Lakay to Applications, and follow [READ ME FIRST (Mac).txt](READ%20ME%20FIRST%20%28Mac%29.txt) for the first open. The same files are on the Releases page, "Lakay for Mac (latest build)".
+Unzip it, drag Lakay to Applications, and follow [READ ME FIRST (Mac).txt](READ%20ME%20FIRST%20%28Mac%29.txt) for the first open. The same files are on the Releases page, under "Lakay 45 for Mac", marked Latest.
 
 ## What is here
 

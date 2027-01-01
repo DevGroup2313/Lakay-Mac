@@ -1,9 +1,9 @@
 Lakay
-Build: 44
-Date: 27 December 2026
-Stage: Lakay Build 44 (27 December 2026), at the owner's word on its preview ("Build Lakay 44"): The page, a new tab of the Author Studio. Work on any room of Lakay where it stands: point at a part and it lifts; press it, and a bar beside it rewrites Lakay's own words, copies, cuts or pastes it, deletes it, moves it, adds the owner's own words after it, or changes its look in Lakay's own colours by day and by night. Every change is data, checked field by field, written in the ledger and carried in backups; it never touches money, accounts, receipts or fields, and holds in every language.
+Build: 45
+Date: 1 January 2027
+Stage: Lakay Build 45 (1 January 2027), at the owner's word ("Lakay 45 then Clavis 225"): English (UK) and English (US) in the language list, at the owner's word of 28 December 2026 ("British English and American English in every app's language chooser"): nine rows in one column, each under its own flag; in English (US) Lakay's own words in American spelling and dates month first, what a person types as written. Clavis 224 carried. Every release named by the build and the day, kept under Artifacts on each build's page with its download links (the rule of 29 December 2026), and every edition listed in EDITIONS.md (the rule of 30 December 2026).
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: ef1bb2adbfe1ac446c8f7fde2a6431f02e0d9bdd8abc77c5fccec6e9cd284fb5
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): fcb2733c61d79fac960240d41371981e60febc9701cf5485b7b96f0f3eccc70e
+SHA-256 of app/Lakay.html, the app itself: bb4c03f19e7c68fa97a8837aca90c14e40ebef4f17b80a833fb5521ca5486b3e
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): faf92e5675697bbbd10c5ab1baeab397bfa6aa00a6bc323bccbf13eaa432fa7b
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).

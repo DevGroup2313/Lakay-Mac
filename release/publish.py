@@ -5,7 +5,7 @@
 
     python release/publish.py <file> <label> [note]
 
-1. The Releases page. Each repository has one release, "Lakay for <device> (latest build)" (tag "latest"), as
+1. The Releases page. Each repository has one release, "Lakay <build> for <device> (<day>)" (tag "latest"), as
    Ingenium's repositories have. The file replaces the older copy of the same name. The notes list only this
    repository's files: what each one is, how to install it, its build and its SHA-256.
 2. The builds/ folder. The same file is committed to builds/ on the branch it was built from, as Inkwell's
@@ -168,7 +168,9 @@ def main():
     _t = time.gmtime()
     day = "%d %s %d" % (_t.tm_mday, ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
                                      "November", "December")[_t.tm_mon - 1], _t.tm_year)
-    title = "Lakay %s for %s (latest build, %s)" % (build, name, day)
+    # 1 January 2027 (Build 45): named by the owner's rule of 29 December 2026, "<App> <version or build> for <device> (<date>)", as every
+    # app of hers is (CLAUDE.md, "Every app downloads the same way")
+    title = "Lakay %s for %s (%s)" % (build, name, day)
     fname = os.path.basename(path)
     with open(path, "rb") as fh:
         digest = hashlib.sha256(fh.read()).hexdigest()

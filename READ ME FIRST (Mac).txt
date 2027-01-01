@@ -6,7 +6,7 @@ Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
 WHICH FILE
 ----------
 Both files are in the builds folder of this repository, and on its Releases page
-("Lakay for Mac (latest build)", under Assets):
+("Lakay 45 for Mac", marked Latest, under Assets):
 
   Lakay-Mac-Apple-Silicon.zip   for Macs with M1, M2, M3, M4 and later (the Mac mini)
   Lakay-Mac-Intel.zip           for Macs with an Intel processor (a 2019 MacBook Pro)
